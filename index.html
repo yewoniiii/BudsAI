@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BudsAI Technical Appendix Deck</title>
+<style>
+  :root{
+    --bg:#eef2f8;
+    --ink:#0f172a;
+    --muted:#526071;
+    --blue:#2563eb;
+    --blue2:#1d4ed8;
+    --sky:#0ea5e9;
+    --purple:#7c3aed;
+    --pink:#db2777;
+    --green:#059669;
+    --orange:#ea580c;
+    --slate:#334155;
+    --line:#d7e3f4;
+    --card:#ffffff;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",Arial,sans-serif;
+    color:var(--ink);
+  }
+  .deck{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:42px;
+    padding:42px 28px 70px;
+  }
+  .slide{
+    width:1280px;
+    height:720px;
+    background:linear-gradient(135deg,#f8fbff 0%,#edf5ff 100%);
+    border-radius:30px;
+    box-shadow:0 24px 70px rgba(15,23,42,.18);
+    padding:46px 54px;
+    position:relative;
+    overflow:hidden;
+  }
+  .slide::after{
+    content:"";
+    position:absolute;
+    right:-120px;
+    bottom:-150px;
+    width:380px;
+    height:380px;
+    border-radius:999px;
+    background:rgba(37,99,235,.08);
+  }
+  .slide::before{
+    content:"";
+    position:absolute;
+    left:-180px;
+    top:-220px;
+    width:420px;
+    height:420px;
+    border-radius:999px;
+    background:rgba(14,165,233,.07);
+  }
+  .header{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:flex-start;gap:20px;}
+  .eyebrow{font-size:16px;font-weight:900;letter-spacing:.08em;color:var(--blue);text-transform:uppercase;margin-bottom:8px;}
+  h1{margin:0;font-size:37px;line-height:1.18;letter-spacing:-.035em;}
+  .subtitle{margin-top:10px;font-size:18px;color:var(--muted);font-weight:600;}
+  .page{font-size:15px;font-weight:800;color:#64748b;background:#f1f5f9;padding:8px 14px;border-radius:999px;white-space:nowrap;}
+  .content{position:relative;z-index:2;margin-top:30px;}
+  .small{font-size:15px;color:var(--muted);line-height:1.45;}
+  .mini-title{font-size:18px;font-weight:900;margin-bottom:8px;color:#1e293b;}
+  .badge{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:8px 13px;font-size:14px;font-weight:900;background:#dbeafe;color:#1d4ed8;white-space:nowrap;}
+  .badge.dark{background:#111827;color:#fff;}
+  .badge.gray{background:#e2e8f0;color:#334155;}
+  .badge.green{background:#d1fae5;color:#047857;}
+  .badge.orange{background:#ffedd5;color:#c2410c;}
+  .badge.purple{background:#ede9fe;color:#6d28d9;}
+  .arrow{font-size:30px;font-weight:900;color:var(--blue);line-height:1;}
+  .card{background:rgba(255,255,255,.92);border:2px solid var(--line);border-radius:24px;box-shadow:0 12px 25px rgba(15,23,42,.07);}
+  .code{font-family:"SFMono-Regular",Consolas,monospace;background:#0f172a;color:#e2e8f0;border-radius:16px;padding:14px 16px;font-size:14px;line-height:1.45;white-space:pre-wrap;}
+  .callout{background:#0f172a;color:#fff;border-radius:22px;padding:18px 22px;font-size:19px;font-weight:850;line-height:1.45;box-shadow:0 16px 32px rgba(15,23,42,.2);}
+  .footnote{position:absolute;left:54px;right:54px;bottom:30px;z-index:2;color:#64748b;font-size:13px;font-weight:700;}
+
+  /* slide1 architecture */
+  .arch-grid{display:grid;grid-template-columns:250px 1fr 310px;gap:20px;align-items:stretch;}
+  .arch-col{padding:22px;border-radius:26px;background:rgba(255,255,255,.88);border:2px solid #dce9fa;box-shadow:0 12px 26px rgba(15,23,42,.06);}
+  .arch-title{font-size:22px;font-weight:950;margin-bottom:15px;}
+  .device-stack{display:flex;flex-direction:column;gap:12px;}
+  .device{padding:16px;border-radius:18px;background:#f8fafc;border:1.5px solid #dbe5f2;}
+  .device strong{display:block;font-size:18px;margin-bottom:4px;}
+  .device span{font-size:14px;color:var(--muted);line-height:1.35;}
+  .server-core{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:12px;}
+  .server-box{padding:15px;border-radius:17px;background:#eff6ff;border:1.5px solid #bfdbfe;min-height:78px;}
+  .server-box strong{display:block;font-size:16px;margin-bottom:5px;color:#1e40af;}
+  .server-box span{font-size:13px;color:#475569;line-height:1.3;}
+  .vertical-flow{display:flex;align-items:center;justify-content:center;margin:12px 0;color:var(--blue);font-weight:950;font-size:22px;}
+  .gateway-card{padding:18px;border-radius:20px;background:#f5f3ff;border:1.5px solid #ddd6fe;margin-bottom:15px;}
+  .gateway-card strong{font-size:18px;display:block;margin-bottom:6px;color:#5b21b6;}
+  .gateway-card span{font-size:14px;color:#475569;line-height:1.35;}
+
+  /* slides 2/3 */
+  .pipeline3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .stage{padding:22px 22px 18px;min-height:425px;position:relative;overflow:hidden;}
+  .stage .num{width:44px;height:44px;border-radius:14px;background:var(--blue);color:white;display:flex;align-items:center;justify-content:center;font-weight:950;font-size:22px;margin-bottom:16px;}
+  .stage h2{font-size:25px;margin:0 0 8px;letter-spacing:-.03em;}
+  .stage .role{font-size:17px;color:#334155;font-weight:800;line-height:1.4;margin-bottom:16px;}
+  .stage ul{margin:0;padding-left:18px;font-size:15.5px;color:#475569;line-height:1.62;}
+  .stage li{margin:4px 0;}
+  .stage li::marker{color:var(--blue);}
+  .tech-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;}
+  .tech-tag{font-size:13px;font-weight:850;border-radius:999px;padding:7px 10px;background:#f1f5f9;color:#334155;border:1px solid #e2e8f0;}
+  .formula{margin-top:18px;padding:13px 14px;border-radius:16px;background:#f8fafc;border:1px solid #e2e8f0;font-size:14px;color:#334155;font-weight:800;line-height:1.45;}
+
+  /* slide4 delegation */
+  .router-layout{display:grid;grid-template-columns:355px 1fr;gap:22px;align-items:stretch;}
+  .router-left{padding:24px;}
+  .router-left h2{font-size:25px;margin:0 0 12px;}
+  .router-list{display:flex;flex-direction:column;gap:10px;margin-top:14px;}
+  .router-item{padding:13px 14px;border-radius:16px;background:#f8fafc;border:1px solid #e2e8f0;font-size:15px;line-height:1.4;color:#334155;}
+  .decision-tree{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  .decision{padding:22px;border-radius:24px;background:#fff;border:2px solid #dbeafe;min-height:390px;}
+  .decision h3{font-size:23px;margin:0 0 8px;letter-spacing:-.02em;}
+  .decision .route{font-size:18px;font-weight:900;color:#1d4ed8;margin-bottom:15px;line-height:1.35;}
+  .decision ul{margin:0;padding-left:19px;font-size:15.5px;line-height:1.58;color:#475569;}
+  .example{margin-top:16px;border-radius:16px;background:#f8fafc;border:1px dashed #cbd5e1;padding:14px;font-size:14px;color:#334155;line-height:1.45;}
+
+  /* slide5 platform */
+  .platform-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  .platform{padding:26px;min-height:430px;}
+  .platform.galaxy{border-top:11px solid var(--blue);}
+  .platform.others{border-top:11px solid #64748b;}
+  .platform h2{margin:0 0 15px;font-size:30px;letter-spacing:-.03em;}
+  .flow{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:20px;}
+  .chip{background:#f1f5f9;border:1px solid #d9e3ee;border-radius:13px;padding:8px 11px;font-size:14px;font-weight:900;color:#334155;}
+  .platform .output{background:#f8fafc;border-radius:18px;border:1px solid #e2e8f0;padding:16px;margin:18px 0;}
+  .platform .output strong{display:block;font-size:17px;margin-bottom:8px;}
+  .platform ul{margin:0;padding-left:19px;font-size:16px;color:#475569;line-height:1.65;}
+  .compare-row{display:grid;grid-template-columns:170px 1fr 1fr;gap:0;margin-top:20px;border-radius:18px;overflow:hidden;border:1px solid #dbe4f0;}
+  .compare-row div{padding:12px 14px;background:#fff;border-right:1px solid #dbe4f0;border-bottom:1px solid #dbe4f0;font-size:14px;line-height:1.35;}
+  .compare-row div:nth-child(3n){border-right:none;}
+  .compare-row .head{background:#eff6ff;font-weight:900;color:#1e40af;}
+  .compare-row .key{background:#f8fafc;font-weight:900;color:#334155;}
+
+  /* slide6 duplicate */
+  .opt-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:stretch;}
+  .problem{padding:24px;border-top:10px solid #ef4444;}
+  .solution{padding:24px;border-top:10px solid var(--green);}
+  .problem h2,.solution h2{font-size:27px;margin:0 0 14px;letter-spacing:-.03em;}
+  .problem ul,.solution ul{margin:0;padding-left:20px;font-size:16px;line-height:1.68;color:#475569;}
+  .principle{margin-top:18px;padding:16px;border-radius:18px;background:#ecfdf5;border:1.5px solid #a7f3d0;color:#065f46;font-weight:900;font-size:18px;line-height:1.4;}
+  .strategy-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;}
+  .strategy{padding:14px;border-radius:16px;background:#f8fafc;border:1px solid #e2e8f0;min-height:82px;}
+  .strategy strong{font-size:15.5px;display:block;margin-bottom:5px;color:#1e293b;}
+  .strategy span{font-size:13.5px;color:#64748b;line-height:1.35;}
+
+  @media print{
+    body{background:#fff;}
+    .deck{padding:0;gap:0;}
+    .slide{box-shadow:none;border-radius:0;page-break-after:always;}
+  }
+</style>
+</head>
+<body>
+<main class="deck">
+
+  <!-- Slide 1 -->
+  <section class="slide">
+    <div class="header">
+      <div>
+        <div class="eyebrow">Appendix 01 · Overall Architecture</div>
+        <h1>전체 아키텍처: BudsAI는 “직전 청각 맥락”을 만드는 Audio Context Layer</h1>
+        <div class="subtitle">기존 AI Assistant를 대체하지 않고, Buds에서만 얻을 수 있는 Track A 맥락을 공통 AI 계층에 연결</div>
+      </div>
+      <div class="page">1 / 6</div>
+    </div>
+    <div class="content arch-grid">
+      <div class="arch-col">
+        <div class="arch-title">Input Devices</div>
+        <div class="device-stack">
+          <div class="device"><strong>Galaxy Buds</strong><span>상시 rolling buffer<br/>Trigger 시 Track A/B 패킷 생성</span></div>
+          <div class="device"><strong>Galaxy Phone</strong><span>요청 저장·전송<br/>Now Brief / Archive UX 담당</span></div>
+          <div class="device"><strong>Others</strong><span>iOS · Laptop · TV<br/>payload pass-through 중심</span></div>
+        </div>
+      </div>
+
+      <div class="arch-col">
+        <div class="arch-title">BudsAI Audio Context Server</div>
+        <span class="badge dark">Buds 전용 직전 사운드 분석 계층</span>
+        <div class="server-core">
+          <div class="server-box"><strong>Secure Ingestion</strong><span>mTLS/JWT, device binding, session 검증</span></div>
+          <div class="server-box"><strong>Demux & Decode</strong><span>Track A/B 분리, Opus → PCM 복원</span></div>
+          <div class="server-box"><strong>Query Understanding</strong><span>Track B STT, 언어·의도 후보 추출</span></div>
+          <div class="server-box"><strong>Audio Context</strong><span>음악 식별, 전사, 번역, 요약, 환경음 분류</span></div>
+        </div>
+        <div class="vertical-flow">↓ audio_context + user_query</div>
+        <div class="callout">핵심: “사용자가 질문하기 직전 실제로 들은 소리”를 AI가 처리 가능한 구조화 context로 변환</div>
+      </div>
+
+      <div class="arch-col">
+        <div class="arch-title">Shared AI & Action Layer</div>
+        <div class="gateway-card"><strong>Common AI Gateway</strong><span>Gemini / Galaxy AI / Bixby 등 기존 AI Assistant 계층과 모델 자원 공유</span></div>
+        <div class="gateway-card"><strong>Common Action Layer</strong><span>Calendar, Alarm, Music, SmartThings, 3rd party app 실행 위임</span></div>
+        <div class="gateway-card"><strong>Response Surface</strong><span>Galaxy: Action + Archive<br/>Others: Server-side TTS</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 2 -->
+  <section class="slide">
+    <div class="header">
+      <div>
+        <div class="eyebrow">Appendix 02 · Server Pipeline 1/2</div>
+        <h1>서버 AI 파이프라인 핵심 기술 스택 ①: 수신 → 복원 → 질문 이해</h1>
+        <div class="subtitle">AI 분석 전에 요청 신뢰성, 오디오 형태, 사용자 질문을 먼저 정리하는 전처리 구간</div>
+      </div>
+      <div class="page">2 / 6</div>
+    </div>
+    <div class="content pipeline3">
+      <div class="card stage">
+        <div class="num">1</div>
+        <h2>Secure Ingestion</h2>
+        <div class="role">요청을 믿고 처리해도 되는지 검증</div>
+        <ul>
+          <li>HTTPS/mTLS로 전송 채널 보호</li>
+          <li>JWT 또는 device certificate로 사용자·기기 인증</li>
+          <li>device_id / buds_id / phone_id가 등록된 조합인지 확인</li>
+          <li>timestamp·nonce로 replay attack 방지</li>
+          <li>session_id로 중복 요청을 캐시 응답 처리</li>
+        </ul>
+        <div class="tech-tags"><span class="tech-tag">mTLS</span><span class="tech-tag">JWT</span><span class="tech-tag">Device Binding</span><span class="tech-tag">Idempotency</span></div>
+      </div>
+
+      <div class="card stage">
+        <div class="num">2</div>
+        <h2>Audio Decompression</h2>
+        <div class="role">패킷에서 Track A/B를 분리하고 압축 오디오를 복원</div>
+        <ul>
+          <li>metadata의 offset/length로 Track A와 Track B 분리</li>
+          <li>Opus payload: 전송 효율을 위해 압축된 오디오 데이터</li>
+          <li>PCM waveform: AI 모델이 계산 가능한 비압축 샘플 배열</li>
+          <li>resampling, loudness normalization, PTS alignment 수행</li>
+        </ul>
+        <div class="formula">Opus payload → Opus Decoder → PCM waveform → STT / Fingerprint / Classifier 입력</div>
+      </div>
+
+      <div class="card stage">
+        <div class="num">3</div>
+        <h2>Track B STT</h2>
+        <div class="role">사용자의 질문 음성을 텍스트와 의도 후보로 변환</div>
+        <ul>
+          <li>VAD로 실제 발화 구간 탐지</li>
+          <li>noise reduction / echo control로 인식 품질 개선</li>
+          <li>STT로 query_text 생성</li>
+          <li>language, confidence, normalized query 추출</li>
+          <li>“무엇을 묻는지”를 먼저 알아야 Track A 분석 여부 결정 가능</li>
+        </ul>
+        <div class="tech-tags"><span class="tech-tag">VAD</span><span class="tech-tag">STT</span><span class="tech-tag">Language Detection</span><span class="tech-tag">Query Normalization</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 3 -->
+  <section class="slide">
+    <div class="header">
+      <div>
+        <div class="eyebrow">Appendix 03 · Server Pipeline 2/2</div>
+        <h1>서버 AI 파이프라인 핵심 기술 스택 ②: 라우팅 → 전문 분석 → 응답 생성</h1>
+        <div class="subtitle">모든 요청을 깊게 분석하지 않고, Track A가 필요한 경우에만 BudsAI 고유 분석 수행</div>
+      </div>
+      <div class="page">3 / 6</div>
+    </div>
+    <div class="content pipeline3">
+      <div class="card stage">
+        <div class="num">4</div>
+        <h2>Relevance Router</h2>
+        <div class="role">질문이 직전 사운드와 관련 있는지 판단</div>
+        <ul>
+          <li>“방금”, “이 노래”, “이 소리” 등 명시 표현 rule check</li>
+          <li>Galaxy Media Session metadata가 있으면 우선 활용</li>
+          <li>모호한 경우 CLAP 기반 audio-text similarity 계산</li>
+          <li>Track A 불필요 요청은 기존 AI Gateway로 즉시 위임</li>
+        </ul>
+        <div class="formula">Track A 필요? YES → BudsAI 분석<br/>NO → Gemini/Bixby/Galaxy AI Gateway</div>
+      </div>
+
+      <div class="card stage">
+        <div class="num">5</div>
+        <h2>Intent-specific Audio Analysis</h2>
+        <div class="role">질문 의도에 맞는 전문 오디오 핸들러 실행</div>
+        <ul>
+          <li>Music ID: audio fingerprint + music metadata</li>
+          <li>Transcribe: Track A STT + 문장부호 복원</li>
+          <li>Translate/Summarize: transcript 기반 번역·요약</li>
+          <li>Sound Classify: 환경음 classifier 또는 CLAP zero-shot</li>
+          <li>Action Extract: 일정·알람·검색에 필요한 slot 추출</li>
+        </ul>
+        <div class="tech-tags"><span class="tech-tag">Fingerprint</span><span class="tech-tag">Track A STT</span><span class="tech-tag">Classifier</span><span class="tech-tag">LLM Summary</span></div>
+      </div>
+
+      <div class="card stage">
+        <div class="num">6</div>
+        <h2>Response Builder</h2>
+        <div class="role">분석 결과를 플랫폼별 응답 형태로 포장</div>
+        <ul>
+          <li>Galaxy: answer_text, audio_text, action_items, archive metadata</li>
+          <li>Action은 서버가 직접 실행하지 않고 Galaxy Action Layer에 위임</li>
+          <li>Others: 서버가 TTS 생성 후 Opus audio packet 반환</li>
+          <li>confidence와 fallback reason을 함께 전달해 UX 안정화</li>
+        </ul>
+        <div class="formula">audio_context → structured response<br/>또는 TTS audio payload</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 4 -->
+  <section class="slide">
+    <div class="header">
+      <div>
+        <div class="eyebrow">Appendix 04 · Delegation Strategy</div>
+        <h1>기존 AI Assistant 위임 지점: Step 4에서 1차 결정, Step 6에서 실행 위임</h1>
+        <div class="subtitle">BudsAI는 모든 질문을 직접 처리하지 않고, Track A가 필요한 경우에만 audio_context를 만든다</div>
+      </div>
+      <div class="page">4 / 6</div>
+    </div>
+    <div class="content router-layout">
+      <div class="card router-left">
+        <h2>AI Request Router 판단 기준</h2>
+        <div class="router-list">
+          <div class="router-item"><b>① 명시적 audio reference</b><br/>“방금”, “이 노래”, “이 소리”, “들린 말”</div>
+          <div class="router-item"><b>② Media metadata</b><br/>현재 재생 중인 곡 정보가 Galaxy에 이미 있는지 확인</div>
+          <div class="router-item"><b>③ CLAP relevance</b><br/>Track A audio embedding과 query text embedding 유사도</div>
+          <div class="router-item"><b>④ Action domain</b><br/>알람·캘린더·설정 등은 Bixby/Samsung Action Layer에 적합</div>
+        </div>
+      </div>
+
+      <div class="decision-tree">
+        <div class="decision">
+          <span class="badge orange">Track A 불필요</span>
+          <h3>즉시 기존 AI Gateway에 위임</h3>
+          <div class="route">BudsAI deep audio analysis 생략</div>
+          <ul>
+            <li>“오늘 날씨 알려줘”</li>
+            <li>“7시에 알람 맞춰줘”</li>
+            <li>“오늘 일정 뭐야?”</li>
+            <li>일반 질의, 기기 제어, 검색성 요청</li>
+          </ul>
+          <div class="example"><b>Flow</b><br/>Track B STT → AI Request Router → Gemini/Bixby/Galaxy AI Gateway → Response</div>
+        </div>
+        <div class="decision">
+          <span class="badge green">Track A 필요</span>
+          <h3>BudsAI가 audio_context 생성 후 위임</h3>
+          <div class="route">직전 사운드 분석은 BudsAI가 담당</div>
+          <ul>
+            <li>“이 노래 뭐야?”</li>
+            <li>“방금 뭐라고 했어?”</li>
+            <li>“방금 말한 일정 등록해줘”</li>
+            <li>음악·대화·환경음 기반 맥락 요청</li>
+          </ul>
+          <div class="example"><b>Flow</b><br/>Track A 분석 → audio_context 생성 → Common AI Gateway / Action Layer에 context-enriched request 전달</div>
+        </div>
+      </div>
+    </div>
+    <div class="footnote">정리: 위임 여부는 Step 4에서 1차 결정한다. Track A 필요 요청은 BudsAI 분석 후 Step 6/Action 단계에서 기존 AI·앱 실행 계층으로 2차 위임한다.</div>
+  </section>
+
+  <!-- Slide 5 -->
+  <section class="slide">
+    <div class="header">
+      <div>
+        <div class="eyebrow">Appendix 05 · Platform-specific Response</div>
+        <h1>플랫폼별 응답 분기 구조: Galaxy는 확장 UX, Others는 TTS fallback</h1>
+        <div class="subtitle">동일한 audio_context를 사용하되, 최종 응답 payload는 플랫폼 capabilities에 맞춰 다르게 구성</div>
+      </div>
+      <div class="page">5 / 6</div>
+    </div>
+    <div class="content platform-grid">
+      <div class="card platform galaxy">
+        <h2>Galaxy Phone</h2>
+        <div class="flow"><span class="chip">Buds</span>→<span class="chip">Galaxy</span>→<span class="chip">Server</span>→<span class="chip">Galaxy UX</span></div>
+        <div class="output"><strong>Return Payload</strong>answer_text · audio_text · action_items · archive_metadata · confidence</div>
+        <ul>
+          <li>session_id 기준 로컬 DB 매핑</li>
+          <li>Now Brief / 사운드 아카이브에 저장</li>
+          <li>Action Item 카드 제공</li>
+          <li>사용자 선택 후 Calendar, Music, Alarm, SmartThings 등으로 위임</li>
+          <li>필요 시 Galaxy 로컬 TTS로 Buds에 답변 재생</li>
+        </ul>
+      </div>
+
+      <div class="card platform others">
+        <h2>Others</h2>
+        <div class="flow"><span class="chip">Buds</span>→<span class="chip">Host</span>→<span class="chip">Server</span>→<span class="chip">Buds</span></div>
+        <div class="output"><strong>Return Payload</strong>short_answer_text → server-side TTS → Opus audio packet</div>
+        <ul>
+          <li>iOS, laptop, TV 등은 BudsAI 전용 UX 없음</li>
+          <li>host는 payload를 해석하지 않고 pass-through</li>
+          <li>Action Item / Now Brief / local archive 미지원</li>
+          <li>서버가 TTS를 생성해 Buds에서 즉시 재생</li>
+          <li>호환성 확보를 위한 최소 경험 제공</li>
+        </ul>
+      </div>
+    </div>
+    <div class="content compare-row" style="margin-top:20px;">
+      <div class="head">구분</div><div class="head">Galaxy</div><div class="head">Others</div>
+      <div class="key">핵심 가치</div><div>저장 · 추천 · 실행 가능한 Action으로 확장</div><div>음성 답변 중심의 fallback</div>
+      <div class="key">실행 권한</div><div>Galaxy 앱/Action Layer가 사용자 확인 후 실행</div><div>실행 권한 없음, TTS만 제공</div>
+    </div>
+  </section>
+
+  <!-- Slide 6 -->
+  <section class="slide">
+    <div class="header">
+      <div>
+        <div class="eyebrow">Appendix 06 · Cost & Duplication Control</div>
+        <h1>기존 AI Assistant와 중복 처리 방지 전략</h1>
+        <div class="subtitle">BudsAI를 독립 Assistant가 아닌 Audio Context Extension으로 설계해 STT/LLM/Action 중복 비용을 줄임</div>
+      </div>
+      <div class="page">6 / 6</div>
+    </div>
+    <div class="content opt-grid">
+      <div class="card problem">
+        <h2>Problem: 중복 처리 가능성</h2>
+        <ul>
+          <li>Galaxy에는 이미 Gemini/Bixby/Galaxy AI 계층이 존재</li>
+          <li>BudsAI가 일반 질문·앱 실행까지 독립 처리하면 동일 요청을 여러 서버가 처리</li>
+          <li>중복 STT, 중복 LLM, 중복 TTS, 중복 Action 로직으로 비용 증가</li>
+          <li>서버별 응답 불일치와 유지보수 복잡도 발생</li>
+        </ul>
+        <div class="code" style="margin-top:18px;">Bad Case
+BudsAI Server: STT + LLM + Action
+Gemini/Bixby: STT + LLM + Action
+→ 같은 요청을 중복 처리</div>
+      </div>
+
+      <div class="card solution">
+        <h2>Solution: Shared Gateway + Router</h2>
+        <ul>
+          <li>BudsAI는 Track A 분석과 audio_context 생성에 집중</li>
+          <li>일반 질문은 Step 4에서 기존 AI Gateway로 즉시 위임</li>
+          <li>앱 실행은 Common Action Layer에서 사용자 확인 후 수행</li>
+          <li>모델 자원은 Shared AI Gateway로 공통 관리</li>
+        </ul>
+        <div class="principle">Principle: BudsAI only if Audio Context Needed</div>
+        <div class="strategy-grid">
+          <div class="strategy"><strong>Media metadata 우선</strong><span>현재 재생 곡 정보가 있으면 fingerprint 생략</span></div>
+          <div class="strategy"><strong>Session Cache</strong><span>session_id 기반 중복 요청은 기존 결과 반환</span></div>
+          <div class="strategy"><strong>Semantic Cache</strong><span>동일 audio/query context 결과 재사용</span></div>
+          <div class="strategy"><strong>Common Action Executor</strong><span>Calendar, Alarm, Music 실행 로직 통합</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="footnote">최종 메시지: BudsAI는 Gemini를 대체하는 기능이 아니라, Gemini가 알 수 없는 “직전 청각 맥락”을 제공하는 Galaxy Buds 특화 확장 기능이다.</div>
+  </section>
+
+</main>
+</body>
+</html>
