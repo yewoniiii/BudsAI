@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>BudsAI Appendix — Galaxy Server AI Pipeline</title>
+<title>BudsAI Appendix — Galaxy Server AI Pipeline Scroll View</title>
 <style>
 :root{
   --bg:#07111f; --bg2:#0d1930; --panel:#0d1d35; --panel2:#102641; --ink:#f7f9ff; --muted:#b8c7dc;
@@ -52,11 +52,55 @@
 .v5-arrow{position:absolute;height:3px;background:linear-gradient(90deg,rgba(77,230,255,.22),var(--cyan));z-index:5}.v5-arrow:after{content:"";position:absolute;right:-5px;top:-6px;border-left:12px solid var(--cyan);border-top:7px solid transparent;border-bottom:7px solid transparent}.v5-arrow.yellow{background:linear-gradient(90deg,rgba(255,224,138,.20),var(--yellow))}.v5-arrow.yellow:after{border-left-color:var(--yellow)}.v5-arrow.green{background:linear-gradient(90deg,rgba(124,229,184,.20),var(--green))}.v5-arrow.green:after{border-left-color:var(--green)}.v5-arrow.vert{width:3px;height:68px;background:linear-gradient(180deg,rgba(77,230,255,.22),var(--cyan))}.v5-arrow.vert:after{right:-6px;top:63px;border-top:12px solid var(--cyan);border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:0}.v5-arrow.vert.yellow{background:linear-gradient(180deg,rgba(255,224,138,.20),var(--yellow))}.v5-arrow.vert.yellow:after{border-top-color:var(--yellow);border-left-color:transparent}.v5-arrow.vert.green{background:linear-gradient(180deg,rgba(124,229,184,.20),var(--green))}.v5-arrow.vert.green:after{border-top-color:var(--green);border-left-color:transparent}
 .v5-label{position:absolute;left:50%;top:-48px;transform:translateX(-50%);width:178px;text-align:center;border:1px solid rgba(77,230,255,.25);background:rgba(5,15,30,.90);border-radius:12px;padding:7px 8px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:10.3px;line-height:1.18;color:#c7f6ff;box-shadow:0 10px 22px rgba(0,0,0,.24)}.v5-label.yellow{border-color:rgba(255,224,138,.34);color:#fff2bd}.v5-label.green{border-color:rgba(124,229,184,.34);color:#d7ffed}.v5-caption{position:absolute;font-size:13px;font-weight:900;border-radius:999px;padding:7px 12px}.v5-caption.yellow{color:#fff2bd;border:1px solid rgba(255,224,138,.42);background:rgba(255,224,138,.10)}.v5-caption.cyan{color:#c7f6ff;border:1px solid rgba(77,230,255,.42);background:rgba(77,230,255,.09)}
 
+
+
+/* Scroll-view overrides */
+html, body { height: auto !important; min-height: 100%; }
+body { overflow-y: auto !important; overflow-x: hidden !important; background:#030812; }
+.deck {
+  min-height: 100vh !important;
+  height: auto !important;
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 46px !important;
+  padding: 46px 24px 74px !important;
+  background: radial-gradient(circle at 12% 0%,#173762 0,#07111f 30%,#040914 100%) !important;
+  overflow: visible !important;
+}
+.slide-frame {
+  width: calc(1600px * var(--slide-scale, 1));
+  height: calc(900px * var(--slide-scale, 1));
+  flex: 0 0 auto;
+  position: relative;
+  border-radius: 18px;
+  box-shadow: 0 30px 80px rgba(0,0,0,.42);
+}
+.slide, .slide.active {
+  display: block !important;
+  flex: none !important;
+  transform-origin: top left !important;
+  transform: scale(var(--slide-scale, 1)) !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+}
+.nav, .progress { display: none !important; }
+@media(max-width:1650px){
+  .slide { transform: scale(var(--slide-scale, 1)) !important; transform-origin: top left !important; }
+  .deck { overflow: visible !important; }
+}
+@media print{
+  .deck{padding:0!important;gap:0!important;background:white!important;display:block!important;}
+  .slide-frame{width:1600px!important;height:900px!important;box-shadow:none!important;border-radius:0!important;}
+  .slide{transform:none!important;display:block!important;page-break-after:always;break-after:page;}
+}
 </style>
 </head>
 <body>
 <div class="deck">
-<section class="slide active">
+<div class="slide-frame"><section class="slide">
 <div class="content">
 <div class="hero">
 <div>
@@ -69,8 +113,8 @@
 </div>
 </div>
 <div class="footer"><span>BudsAI · Sound with Galaxy phone</span><span class="pnum">01 / 13</span></div>
-</section>
-<section class="slide">
+</section></div>
+<div class="slide-frame"><section class="slide">
 <div class="content">
 <div class="kicker">Appendix Structure</div>
 <div class="section-title">서버 Flow와 핵심 기술 구성</div>
@@ -95,8 +139,8 @@
 <div class="callout" style="margin-top:24px">핵심 분류 기준: 일반 폰 제어 요청 / 직전 사운드 맥락 확인이 필요한 요청</div>
 </div>
 <div class="footer"><span>How to read this appendix</span><span class="pnum">02 / 13</span></div>
-</section>
-<section class="slide">
+</section></div>
+<div class="slide-frame"><section class="slide">
 <div class="content">
 <div class="kicker">Recommended Architecture</div>
 <div class="section-title">권장 구조: Gemini는 “입구 라우터”, BudsAI는 “소리 분석 엔진”</div>
@@ -116,8 +160,8 @@
 <div class="code" style="margin-top:22px">핵심 설계 원칙: Galaxy 경로에서는 Gemini/Galaxy AI가 일반 폰 제어 요청을 먼저 처리하고, 직전 사운드 맥락이 필요한 요청만 BudsAI Cloud로 라우팅한다.</div>
 </div>
 <div class="footer"><span>Architecture decision</span><span class="pnum">03 / 13</span></div>
-</section>
-<section class="slide">
+</section></div>
+<div class="slide-frame"><section class="slide">
 <div class="content galaxy-flow-v5">
 <div>
 <div class="flow-title">
@@ -127,47 +171,47 @@
 <p class="lead" style="max-width:1380px;margin-bottom:0">롱프레스 요청은 먼저 Gemini/Galaxy AI Router에서 일반 폰 작업과 소리 맥락 작업으로 분기됩니다. 직전 오디오를 보지 않아도 되는 요청은 Gemini/Phone Task API가 처리하고, 직전 사운드 기반 판단이 필요한 요청만 BudsAI Cloud로 전달됩니다.</p>
 </div>
 <div class="flow-map-v5">
-  <div class="node-v5" style="left:24px;top:34px;width:286px;height:174px">
-    <div class="idx">1</div><div class="where">Galaxy Buds</div><h3>Trigger &amp; 30초 Buffer</h3>
-    <p>롱프레스 직전의 내부 출력 오디오, 외부 수음 오디오, 사용자 발화를 하나의 세션으로 묶습니다.</p>
-    <ul><li>internal_audio</li><li>external_audio</li><li>user_voice</li></ul>
-  </div>
-  <div class="node-v5" style="left:404px;top:34px;width:286px;height:174px">
-    <div class="idx">2</div><div class="where">Galaxy Phone</div><h3>Local Queue &amp; Metadata</h3>
-    <p>네트워크·기기 상태를 확인하고, Galaxy에서 가능한 기능 정보를 요청에 붙입니다.</p>
-    <ul><li>capability_profile</li><li>device_state</li><li>session_id</li></ul>
-  </div>
-  <div class="node-v5 router" style="left:784px;top:34px;width:330px;height:174px">
-    <div class="idx">3</div><div class="where">Gemini / Galaxy AI Router</div><h3>1차 Task 분류</h3>
-    <p>사용자 발화와 요청 출처를 보고 “일반 폰 작업”인지 “BudsAI 소리 맥락 작업”인지 결정합니다.</p>
-    <ul><li>General Assistant Task</li><li>BudsAI Sound Task</li></ul>
-  </div>
-  <div class="node-v5 direct" style="left:150px;top:338px;width:438px;height:158px">
-    <div class="where">Gemini + Phone Task API</div><h3>A. 일반 Task 처리</h3>
-    <p>직전 오디오와 무관하게 명확히 수행 가능한 요청은 BudsAI Cloud로 보내지 않고 기존 Assistant/Phone Task API에서 처리합니다.</p>
-    <ul><li>예: 알람 설정, 전화 걸기, 앱 실행, 볼륨 조절</li></ul>
-  </div>
-  <div class="node-v5 cloud" style="left:814px;top:292px;width:360px;height:178px">
-    <div class="idx">4</div><div class="where">BudsAI Cloud</div><h3>B. Sound Task 분석</h3>
-    <p>오디오 복원, STT, 사운드 이해, 관련도 판단, AudioContext 생성, LLM 답변·Action Item 생성을 수행합니다.</p>
-  </div>
-  <div class="node-v5 result" style="left:1206px;top:292px;width:226px;height:178px">
-    <div class="idx">5</div><div class="where">Galaxy Phone / Apps</div><h3>결과 표시·실행</h3>
-    <p>Now Brief/Archive 저장, Action Item 표시, 앱 위임, 로컬 TTS 전송을 수행합니다.</p>
-  </div>
-  <div class="v5-arrow" style="left:310px;top:121px;width:94px"><div class="v5-label">BUDS_SESSION<br/>audio_tracks + sid</div></div>
-  <div class="v5-arrow" style="left:690px;top:121px;width:94px"><div class="v5-label">ROUTING_ENVELOPE<br/>origin + capability</div></div>
-  <div class="v5-arrow vert yellow" style="left:934px;top:208px"><div class="v5-label yellow" style="left:-212px;top:96px;width:220px;transform:none">GENERAL_TASK<br/>intent + parameters</div></div>
-  <div class="v5-arrow yellow" style="left:588px;top:417px;width:226px;transform:rotate(180deg)"><div class="v5-label yellow" style="top:20px;transform:translateX(-50%) rotate(180deg);width:202px">handled locally<br/>no BudsAI analysis</div></div>
-  <div class="v5-arrow vert" style="left:1040px;top:208px"><div class="v5-label" style="left:30px;top:40px;width:214px;transform:none">SOUND_TASK_REQUEST<br/>audio + query + route_reason</div></div>
-  <div class="v5-arrow green" style="left:1174px;top:381px;width:32px"><div class="v5-label green" style="top:-58px;width:200px">BUDSAI_RESPONSE<br/>answer + transcript + actions</div></div>
-  <div class="v5-caption yellow" style="left:242px;top:296px">직전 오디오 불필요 → Gemini/Phone이 처리</div>
-  <div class="v5-caption cyan" style="left:823px;top:250px">직전 오디오 필요 → BudsAI Cloud 분석</div>
+<div class="node-v5" style="left:24px;top:34px;width:286px;height:174px">
+<div class="idx">1</div><div class="where">Galaxy Buds</div><h3>Trigger &amp; 30초 Buffer</h3>
+<p>롱프레스 직전의 내부 출력 오디오, 외부 수음 오디오, 사용자 발화를 하나의 세션으로 묶습니다.</p>
+<ul><li>internal_audio</li><li>external_audio</li><li>user_voice</li></ul>
+</div>
+<div class="node-v5" style="left:404px;top:34px;width:286px;height:174px">
+<div class="idx">2</div><div class="where">Galaxy Phone</div><h3>Local Queue &amp; Metadata</h3>
+<p>네트워크·기기 상태를 확인하고, Galaxy에서 가능한 기능 정보를 요청에 붙입니다.</p>
+<ul><li>capability_profile</li><li>device_state</li><li>session_id</li></ul>
+</div>
+<div class="node-v5 router" style="left:784px;top:34px;width:330px;height:174px">
+<div class="idx">3</div><div class="where">Gemini / Galaxy AI Router</div><h3>1차 Task 분류</h3>
+<p>사용자 발화와 요청 출처를 보고 “일반 폰 작업”인지 “BudsAI 소리 맥락 작업”인지 결정합니다.</p>
+<ul><li>General Assistant Task</li><li>BudsAI Sound Task</li></ul>
+</div>
+<div class="node-v5 direct" style="left:150px;top:338px;width:438px;height:158px">
+<div class="where">Gemini + Phone Task API</div><h3>A. 일반 Task 처리</h3>
+<p>직전 오디오와 무관하게 명확히 수행 가능한 요청은 BudsAI Cloud로 보내지 않고 기존 Assistant/Phone Task API에서 처리합니다.</p>
+<ul><li>예: 알람 설정, 전화 걸기, 앱 실행, 볼륨 조절</li></ul>
+</div>
+<div class="node-v5 cloud" style="left:814px;top:292px;width:360px;height:178px">
+<div class="idx">4</div><div class="where">BudsAI Cloud</div><h3>B. Sound Task 분석</h3>
+<p>오디오 복원, STT, 사운드 이해, 관련도 판단, AudioContext 생성, LLM 답변·Action Item 생성을 수행합니다.</p>
+</div>
+<div class="node-v5 result" style="left:1206px;top:292px;width:226px;height:178px">
+<div class="idx">5</div><div class="where">Galaxy Phone / Apps</div><h3>결과 표시·실행</h3>
+<p>Now Brief/Archive 저장, Action Item 표시, 앱 위임, 로컬 TTS 전송을 수행합니다.</p>
+</div>
+<div class="v5-arrow" style="left:310px;top:121px;width:94px"><div class="v5-label">BUDS_SESSION<br/>audio_tracks + sid</div></div>
+<div class="v5-arrow" style="left:690px;top:121px;width:94px"><div class="v5-label">ROUTING_ENVELOPE<br/>origin + capability</div></div>
+<div class="v5-arrow vert yellow" style="left:934px;top:208px"><div class="v5-label yellow" style="left:-212px;top:96px;width:220px;transform:none">GENERAL_TASK<br/>intent + parameters</div></div>
+<div class="v5-arrow yellow" style="left:588px;top:417px;width:226px;transform:rotate(180deg)"><div class="v5-label yellow" style="top:20px;transform:translateX(-50%) rotate(180deg);width:202px">handled locally<br/>no BudsAI analysis</div></div>
+<div class="v5-arrow vert" style="left:1040px;top:208px"><div class="v5-label" style="left:30px;top:40px;width:214px;transform:none">SOUND_TASK_REQUEST<br/>audio + query + route_reason</div></div>
+<div class="v5-arrow green" style="left:1174px;top:381px;width:32px"><div class="v5-label green" style="top:-58px;width:200px">BUDSAI_RESPONSE<br/>answer + transcript + actions</div></div>
+<div class="v5-caption yellow" style="left:242px;top:296px">직전 오디오 불필요 → Gemini/Phone이 처리</div>
+<div class="v5-caption cyan" style="left:823px;top:250px">직전 오디오 필요 → BudsAI Cloud 분석</div>
 </div>
 </div>
 <div class="footer"><span>Galaxy path · routing + data movement</span><span class="pnum">04 / 13</span></div>
-</section>
-<section class="slide">
+</section></div>
+<div class="slide-frame"><section class="slide">
 <div class="content">
 <div class="kicker">1) Server Internal Flow · BudsAI Cloud</div>
 <div class="section-title">BudsAI Cloud 내부: 오디오가 AudioContext로 바뀌는 과정</div>
@@ -184,8 +228,8 @@
 <div class="big-note" style="margin-top:24px"><b>핵심 개념: </b>서버는 녹음 파일을 바로 LLM에 전달하지 않고, 먼저 소리를 자막·태그·상황 정보로 정리한 뒤 그 정리본을 바탕으로 답변과 Action Item을 생성합니다.</div>
 </div>
 <div class="footer"><span>BudsAI Cloud pipeline</span><span class="pnum">05 / 13</span></div>
-</section>
-<section class="slide">
+</section></div>
+<div class="slide-frame"><section class="slide">
 <div class="content">
 <div class="kicker">Data Contract</div>
 <div class="section-title">Flow 안에서 실제로 오가는 데이터 예시</div>
@@ -202,8 +246,8 @@
 </table>
 </div>
 <div class="footer"><span>Request/response data contract</span><span class="pnum">06 / 13</span></div>
-</section>
-<section class="slide">
+</section></div>
+<div class="slide-frame"><section class="slide">
 <div class="content">
 <div class="kicker">2) Technologies Used · Routing Layer</div>
 <div class="section-title">기술 ① Gemini/Galaxy AI Router &amp; Task API</div>
@@ -224,8 +268,8 @@
 <div class="source">Sources: Google Gemini Utilities / function calling docs · <a href="https://support.google.com/gemini/answer/15235441?hl=en">support.google.com</a> · <a href="https://ai.google.dev/gemini-api/docs/function-calling">ai.google.dev</a></div>
 </div>
 <div class="footer"><span>Technology detail ①</span><span class="pnum">07 / 13</span></div>
-</section>
-<section class="slide">
+</section></div>
+<div class="slide-frame"><section class="slide">
 <div class="content">
 <div class="kicker">2) Technologies Used · Audio Preprocessing</div>
 <div class="section-title">기술 ② Opus Decode, PCM 변환, 시간 정렬</div>
@@ -246,8 +290,8 @@
 <div class="source">Sources: Opus codec RFC 6716 · <a href="https://www.rfc-editor.org/info/rfc6716/">rfc-editor.org</a></div>
 </div>
 <div class="footer"><span>Technology detail ②</span><span class="pnum">08 / 13</span></div>
-</section>
-<section class="slide">
+</section></div>
+<div class="slide-frame"><section class="slide">
 <div class="content">
 <div class="kicker">2) Technologies Used · Speech &amp; Sound Understanding</div>
 <div class="section-title">기술 ③ STT와 Sound Understanding</div>
@@ -268,8 +312,8 @@
 <div class="source">Sources: Gemini audio understanding docs · <a href="https://ai.google.dev/gemini-api/docs/audio">ai.google.dev</a></div>
 </div>
 <div class="footer"><span>Technology detail ③</span><span class="pnum">09 / 13</span></div>
-</section>
-<section class="slide">
+</section></div>
+<div class="slide-frame"><section class="slide">
 <div class="content">
 <div class="kicker">2) Technologies Used · Relevance &amp; Context Fusion</div>
 <div class="section-title">기술 ④ 관련도 판단과 AudioContext 생성</div>
@@ -307,8 +351,8 @@
 </div>
 </div>
 <div class="footer"><span>Technology detail ④</span><span class="pnum">10 / 13</span></div>
-</section>
-<section class="slide">
+</section></div>
+<div class="slide-frame"><section class="slide">
 <div class="content">
 <div class="kicker">2) Technologies Used · LLM Generation &amp; Action Planning</div>
 <div class="section-title">기술 ⑤ 답변 생성과 Action Item 생성</div>
@@ -329,8 +373,8 @@
 <div class="source">Sources: Gemini function calling docs · <a href="https://ai.google.dev/gemini-api/docs/function-calling">ai.google.dev</a></div>
 </div>
 <div class="footer"><span>Technology detail ⑤</span><span class="pnum">11 / 13</span></div>
-</section>
-<section class="slide">
+</section></div>
+<div class="slide-frame"><section class="slide">
 <div class="content">
 <div class="kicker">2) Technologies Used · Response, Reliability &amp; Privacy</div>
 <div class="section-title">기술 ⑥ 응답 어댑터, 신뢰성, 프라이버시</div>
@@ -360,8 +404,8 @@
 <div class="big-note" style="margin-top:20px"><b>Privacy by Trigger: </b>BudsAI는 상시 업로드 서비스가 아니라, 사용자가 롱프레스한 세션만 분석하고 저장 여부와 보관 범위를 사용자가 제어하는 구조입니다.</div>
 </div>
 <div class="footer"><span>Technology detail ⑥</span><span class="pnum">12 / 13</span></div>
-</section>
-<section class="slide">
+</section></div>
+<div class="slide-frame"><section class="slide">
 <div class="content">
 <div class="kicker">Final Summary</div>
 <div class="section-title">Appendix 핵심 요약</div>
@@ -383,14 +427,18 @@
 <div class="callout" style="margin-top:26px">발표 메시지: BudsAI는 이어폰의 “직전 소리 기억”을 Galaxy의 AI·앱 생태계와 연결하는 Audio Intelligence Layer입니다.</div>
 </div>
 <div class="footer"><span>Summary</span><span class="pnum">13 / 13</span></div>
-</section>
+</section></div>
 </div>
-<div class="nav"><button id="prev">←</button><button id="next">→</button></div><div class="progress" id="progress"></div>
+
+
 <script>
-const slides=[...document.querySelectorAll('.slide')];let i=0;const prog=document.getElementById('progress');
-function show(n){slides[i].classList.remove('active');i=(n+slides.length)%slides.length;slides[i].classList.add('active');prog.style.width=((i+1)/slides.length*100)+'%';}
-document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
-window.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')show(i+1);if(e.key==='ArrowLeft')show(i-1);if(e.key==='Home')show(0);if(e.key==='End')show(slides.length-1);});show(0);
-</script>
-</body>
+function setSlideScale(){
+  const baseW = 1600;
+  const viewportW = Math.max(320, window.innerWidth - 48);
+  const scale = Math.min(1, viewportW / baseW);
+  document.documentElement.style.setProperty('--slide-scale', scale.toFixed(4));
+}
+window.addEventListener('resize', setSlideScale);
+setSlideScale();
+</script></body>
 </html>
