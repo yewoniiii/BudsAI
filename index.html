@@ -29,7 +29,7 @@
   }
   @media (max-width:1340px){.slide{transform:scale(var(--s,1));transform-origin:top center}}
   .pad{position:absolute;inset:0;padding:42px 50px}
-  .slide::after{content:attr(data-no) " / 09";position:absolute;bottom:18px;right:24px;font-family:var(--mono);font-size:12px;color:var(--dim);letter-spacing:.08em}
+  .slide::after{content:attr(data-no) " / 11";position:absolute;bottom:18px;right:24px;font-family:var(--mono);font-size:12px;color:var(--dim);letter-spacing:.08em}
   .brandmini{position:absolute;bottom:16px;left:50px;display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.14em}
   .brandmini .dot{width:8px;height:8px;border-radius:3px;background:linear-gradient(135deg,var(--cyan),var(--blue))}
 
@@ -203,6 +203,50 @@
   .bcard ul.bl-list li::before{content:'';position:absolute;left:2px;top:7px;width:4px;height:4px;border-radius:50%;background:var(--cyan)}
   .bcard.blue ul.bl-list li::before{background:var(--blue)}
   .bcard ul.bl-list li b{color:var(--ink)}
+
+  /* ---- flow compare (usability) ---- */
+  .flowcmp{display:grid;grid-template-columns:1fr 30px 1fr;gap:0;align-items:center;margin-top:14px}
+  .flowbox{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:linear-gradient(165deg,var(--panel),transparent)}
+  .flowbox.old{opacity:.85}
+  .flowbox.new{border-color:rgba(63,224,197,.4);background:linear-gradient(165deg,rgba(63,224,197,.08),transparent)}
+  .flowbox .fl{font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--dim);text-transform:uppercase;margin-bottom:8px}
+  .flowbox.new .fl{color:var(--cyan)}
+  .flowchain{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .flowchain .fstep{font-family:var(--kr);font-size:11px;color:var(--mut);padding:5px 9px;border:1px solid var(--line);border-radius:7px;background:rgba(255,255,255,.02)}
+  .flowbox.new .fstep{color:var(--ink);border-color:rgba(63,224,197,.25)}
+  .flowchain .fsep{color:var(--dim);font-size:10px}
+  .flowmid{text-align:center;color:var(--cyan);font-size:18px;font-weight:700}
+
+  /* benefit small grid (icon + title + desc) */
+  .bsgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-top:14px}
+  .bsgrid.three{grid-template-columns:repeat(3,1fr)}
+  .bscard{border:1px solid var(--line);border-radius:12px;padding:13px 14px;background:linear-gradient(165deg,var(--panel),transparent);position:relative}
+  .bscard .bsi{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:14px;font-weight:700;background:rgba(63,224,197,.12);color:var(--cyan);border:1px solid rgba(63,224,197,.25);font-family:var(--mono)}
+  .bscard.blue .bsi{background:rgba(91,157,255,.12);color:var(--blue);border-color:rgba(91,157,255,.25)}
+  .bscard .bst{font-size:13px;font-weight:700;margin-top:9px;line-height:1.3}
+  .bscard .bsd{font-family:var(--kr);font-size:11px;color:var(--mut);line-height:1.55;margin-top:6px}
+  .bscard .bsd b{color:var(--ink)}
+  .corebar{margin-top:14px;border:1px solid rgba(63,224,197,.3);border-radius:11px;padding:11px 16px;background:linear-gradient(110deg,rgba(63,224,197,.1),rgba(91,157,255,.05));display:flex;align-items:center;gap:14px}
+  .corebar .ct{font-family:var(--kr);font-size:12.5px;color:var(--ink);line-height:1.5;flex:1}
+  .corebar .ct b{color:var(--cyan)}
+  .corebar .ctag{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.06em;color:#04121a;background:linear-gradient(135deg,var(--cyan),var(--blue));padding:7px 14px;border-radius:30px;white-space:nowrap}
+
+  /* ---- leadership / first-mover slide ---- */
+  .leadhero{margin-top:16px;border:1px solid rgba(63,224,197,.35);border-radius:16px;padding:22px 26px;background:linear-gradient(115deg,rgba(63,224,197,.12),rgba(91,157,255,.06));position:relative;overflow:hidden}
+  .leadhero .lhlabel{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--cyan);text-transform:uppercase}
+  .leadhero .lhtitle{font-size:24px;font-weight:800;line-height:1.3;margin-top:8px;letter-spacing:-.01em}
+  .leadhero .lhtitle .g{background:linear-gradient(120deg,var(--cyan),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .leadhero .lhsub{font-family:var(--kr);font-size:13px;color:var(--mut);margin-top:10px;line-height:1.6;max-width:880px}
+  .leadhero .lhsub b{color:var(--ink)}
+  .voidrow{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+  .voidcard{border:1px solid var(--line);border-radius:13px;padding:16px 18px;background:linear-gradient(165deg,var(--panel),transparent)}
+  .voidcard .vh{font-size:14px;font-weight:700;display:flex;align-items:center;gap:9px}
+  .voidcard.gap .vh{color:var(--pink)} .voidcard.lead .vh{color:var(--cyan)}
+  .voidcard .vl{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
+  .voidcard .vl li{font-family:var(--kr);font-size:11.5px;color:var(--mut);line-height:1.55;padding-left:16px;position:relative}
+  .voidcard.gap .vl li::before{content:'✕';position:absolute;left:0;top:0;color:var(--pink);font-size:9px}
+  .voidcard.lead .vl li::before{content:'✓';position:absolute;left:0;top:0;color:var(--cyan);font-size:10px}
+  .voidcard .vl li b{color:var(--ink)}
   .bcard .bd b{color:var(--ink)}
   .bcard.accent{border-color:rgba(63,224,197,.35);background:linear-gradient(165deg,rgba(63,224,197,.07),transparent)}
   .bcard.blue{border-color:rgba(91,157,255,.3);background:linear-gradient(165deg,rgba(91,157,255,.06),transparent)}
@@ -638,107 +682,181 @@
     <div class="brandmini"><span class="dot"></span>PATH COMPARISON</div>
   </section>
 
-  <!-- 08 · EXPECTED EFFECTS ① usability + ecosystem -->
+  <!-- 08 · EXPECTED EFFECTS ① market leadership -->
   <section class="slide" data-no="08">
     <div class="pad">
       <div class="kicker">Slide 8 · Expected Effects ①</div>
-      <h2 class="stitle">기대효과 ① — <span class="hl">사용성 개선</span> &amp; 제품군 확대</h2>
-      <p class="ssub">청취 맥락 안에서 질문-행동을 완결하는 경험으로 사용성을 높이고, 갤럭시 생태계 차별점을 강화한다.</p>
+      <h2 class="stitle">청각 맥락 기반 AI — <span class="hl">아직 없던 영역</span>의 선점</h2>
+      <p class="ssub">"내가 방금 들은 소리"를 맥락으로 삼아 사용자 맞춤 분석을 해주는 서비스는 아직 없다. BudsAI는 이 빈 영역을 먼저 정의한다.</p>
 
-      <div class="bgrid two">
-        <div class="bcard accent">
-          <div class="colhead">▌사용성 개선</div>
-          <div class="bt" style="margin-top:9px"><span class="ic">🎧</span>듣기와 묻기 사이의 단절 제거</div>
-          <ul class="bl-list">
-            <li>폰을 꺼내 검색하던 과정을 <b>버즈 롱홀드 + 음성 한 번</b>으로 대체</li>
-            <li>이동·운동·업무 중처럼 손이 자유롭지 않을 때 특히 유용</li>
-          </ul>
-          <div class="bt" style="margin-top:14px"><span class="ic">💬</span>맥락 참조로 발화 부담 감소</div>
-          <ul class="bl-list">
-            <li>"방금 이 노래"처럼 들은 내용을 <b>다시 설명하지 않고 지시어로 참조</b></li>
-            <li>"무엇을"이 아니라 "어떻게"만 말하면 됨</li>
-          </ul>
-          <div class="bt" style="margin-top:14px"><span class="ic">⚡</span>응답을 넘어선 행동 연결 · 아카이빙</div>
-          <ul class="bl-list">
-            <li>답에 그치지 않고 <b>등록·메모·추천·기기 제어로 연결</b></li>
-            <li>놓치기 쉬운 소리는 Now brief에 남겨 다시 보거나 후속 조치</li>
+      <div class="leadhero">
+        <div class="lhlabel">First-mover · Category Definition</div>
+        <div class="lhtitle">기존 음성비서는 "내가 말한 것"만 듣는다.<br><span class="g">BudsAI는 "내가 듣고 있던 것"까지 이해한다.</span></div>
+        <div class="lhsub">Siri·Bixby·Gemini 같은 비서는 사용자의 <b>발화</b>를 입력으로 받지만, 그 순간 사용자가 <b>무엇을 듣고 있었는지(청각적 맥락)</b>는 알지 못한다. BudsAI는 버즈가 들고 있는 직전 사운드(음악·환경음·대화)를 발화와 결합해 분석하는, <b>청각 맥락 기반 맞춤형 AI 분석</b>이라는 새로운 카테고리를 연다.</div>
+      </div>
+
+      <div class="voidrow">
+        <div class="voidcard gap">
+          <div class="vh">🚫 기존 서비스의 공백</div>
+          <ul class="vl">
+            <li>음성비서는 <b>발화만</b> 입력 — 듣던 소리는 맥락에서 빠짐</li>
+            <li>음악 식별 앱은 곡만 찾고 <b>질의·행동과 분리</b></li>
+            <li>"방금 그거"를 <b>다시 설명</b>해야만 검색 가능</li>
           </ul>
         </div>
-
-        <div class="bcard blue">
-          <div class="colhead" style="color:var(--blue)">▌삼성 제품군 확대 적용</div>
-          <div class="bt" style="margin-top:9px"><span class="ic">🔗</span>Galaxy 생태계 락인 강화</div>
-          <ul class="bl-list">
-            <li>풀 경험은 <b>갤럭시폰 + Galaxy AI에서만</b> 가능</li>
-            <li>"버즈는 갤럭시와 함께일 때 가장 강력"한 차별점 → 버즈↔폰 상호 유인</li>
-          </ul>
-          <div class="bt" style="margin-top:14px"><span class="ic">♻️</span>기존 AI·앱 자산 재활용</div>
-          <ul class="bl-list">
-            <li>추론은 Gemini, 실행은 기존 앱에 위임 → <b>새 인프라 없이</b> 자산 활용</li>
-            <li>버즈가 Galaxy AI의 새 음성 진입점이 됨</li>
-          </ul>
-          <div class="bt" style="margin-top:14px"><span class="ic">🏠</span>디바이스 시너지 · 확장 용이</div>
-          <ul class="bl-list">
-            <li>SmartThings 연계로 삼성 홈까지 확장, 버즈가 <b>갤럭시 음성 허브</b>로</li>
-            <li>워치·태블릿 등으로 동일 구조를 넓히기 쉬움</li>
+        <div class="voidcard lead">
+          <div class="vh">🚀 BudsAI의 리더십 포인트</div>
+          <ul class="vl">
+            <li>청각 맥락 + 발화를 결합한 <b>맞춤형 분석</b>을 최초로 상용화</li>
+            <li>식별·질의·행동을 <b>하나의 경험</b>으로 통합</li>
+            <li>웨어러블 Audio AI 표준을 <b>삼성이 선점·정의</b></li>
           </ul>
         </div>
       </div>
 
-      <div class="note"><b>전략적 균형:</b> Other hosts(iOS·노트북 등)에도 기본 TTS 응답은 제공해 범용 판매 가능성을 지키되, 핵심 경험은 갤럭시 전용으로 남겨 차별화를 유지한다.</div>
+      <div class="corebar">
+        <div class="ct"><b>전략적 의미</b> — 경쟁사가 진입하기 전에 "청각 맥락 AI" 카테고리를 선점해, 후발 주자가 따라오는 <b>기준(de-facto standard)</b>을 삼성이 만든다.</div>
+        <div class="ctag">Category Leader</div>
+      </div>
     </div>
     <div class="brandmini"><span class="dot"></span>EXPECTED EFFECTS ①</div>
   </section>
 
-  <!-- 09 · EXPECTED EFFECTS ② revenue / service -->
+  <!-- 09 · EXPECTED EFFECTS ② usability -->
   <section class="slide" data-no="09">
     <div class="pad">
       <div class="kicker">Slide 9 · Expected Effects ②</div>
-      <h2 class="stitle">기대효과 ② — <span class="hl">신규 수익·서비스</span> 기회</h2>
-      <p class="ssub">사용자에게도 이득인 방향(구독·기기 가치)을 주된 수익으로 삼고, 제휴·데이터·플랫폼은 점차 넓혀갈 가능성으로 둔다.</p>
+      <h2 class="stitle">사용성 개선 — 듣던 순간을 <span class="hl">바로 묻고 실행</span>으로</h2>
+      <p class="ssub">"기억해서 검색하는 경험"을 "방금 들은 맥락에 바로 묻는 경험"으로 바꾼다.</p>
 
-      <div class="bgrid four">
-        <div class="bcard">
-          <div class="bnum">A</div>
-          <div class="bt"><span class="ic">🔁</span>제휴 · 트래픽 전환</div>
-          <ul class="bl-list">
-            <li>찾아준 곡을 <b>바로 스트리밍 앱에서 듣도록 연결</b></li>
-            <li>"방금 듣던 곡"이라 전환율이 높음 → 음악 서비스 제휴 수익</li>
-          </ul>
-          <span class="btag">전환 기반</span>
+      <div class="flowcmp">
+        <div class="flowbox old">
+          <div class="fl">기존 사용 흐름</div>
+          <div class="flowchain">
+            <span class="fstep">소리 인지</span><span class="fsep">→</span>
+            <span class="fstep">앱 열기</span><span class="fsep">→</span>
+            <span class="fstep">검색어 추정</span><span class="fsep">→</span>
+            <span class="fstep">검색·전환</span><span class="fsep">→</span>
+            <span class="fstep">결과 확인</span>
+          </div>
         </div>
-        <div class="bcard accent">
-          <div class="bnum">B</div>
-          <div class="bt"><span class="ic">⭐</span>구독 · 프리미엄</div>
-          <ul class="bl-list">
-            <li>기본은 무료, <b>무제한 보관·요약·실시간 통역</b>은 유료 구독</li>
-            <li>갤럭시 AI 구독에 포함 → AI 위임 비용도 회수</li>
-          </ul>
-          <span class="btag">1차 수익원</span>
-        </div>
-        <div class="bcard">
-          <div class="bnum">C</div>
-          <div class="bt"><span class="ic">🏢</span>데이터 · 기업 대상</div>
-          <ul class="bl-list">
-            <li><b>개인을 알 수 없게 모은 통계</b>로 제품 개선</li>
-            <li>오디오 질문-응답 기술을 <b>자동차·매장 등에 솔루션 납품</b></li>
-          </ul>
-          <span class="btag">확장</span>
-        </div>
-        <div class="bcard blue">
-          <div class="bnum">D</div>
-          <div class="bt"><span class="ic">🧩</span>생태계 · 간접 수익</div>
-          <ul class="bl-list">
-            <li>버즈·폰·Galaxy AI를 묶어 <b>기기가 더 잘·함께 팔림</b> (가장 현실적)</li>
-            <li>외부 앱이 핸들러로 등록하는 개방 구조도 잠재력</li>
-          </ul>
-          <span class="btag b">생태계</span>
+        <div class="flowmid">➔</div>
+        <div class="flowbox new">
+          <div class="fl">BudsAI 사용 흐름</div>
+          <div class="flowchain">
+            <span class="fstep">롱프레스</span><span class="fsep">→</span>
+            <span class="fstep">자연어 질문</span><span class="fsep">→</span>
+            <span class="fstep">직전 사운드 분석</span><span class="fsep">→</span>
+            <span class="fstep">답변 + Action</span>
+          </div>
         </div>
       </div>
 
-      <div class="note"><b>유의점:</b> 들은 내용을 광고에 쓰는 인상은 신뢰를 깨뜨린다. <b>제휴·데이터는 동의 받은 경우에만 익명으로</b> 다루고, 주 수익은 <b>기기 차별화·유료 구독·생태계 묶음</b>처럼 사용자에게도 이득인 방향에 둔다.</div>
+      <div class="bsgrid">
+        <div class="bscard">
+          <div class="bsi">◎</div>
+          <div class="bst">놓친 정보 회복</div>
+          <div class="bsd">지나가 버린 안내방송·대화·음악을 <b>직전 버퍼로 다시 확인</b>해 청각 정보의 일회성을 줄인다.</div>
+        </div>
+        <div class="bscard">
+          <div class="bsi">↯</div>
+          <div class="bst">맥락형 질의</div>
+          <div class="bsd">"이 노래", "방금 그 말"처럼 검색어로 바꾸기 어려운 표현도 <b>직전 사운드와 결합</b>해 해석.</div>
+        </div>
+        <div class="bscard">
+          <div class="bsi">↺</div>
+          <div class="bst">조작 부담 감소</div>
+          <div class="bsd">이동·운동·양손 사용 중에도 <b>화면 전환 없이</b> 버즈 interaction과 음성만으로 결과를 받는다.</div>
+        </div>
+        <div class="bscard">
+          <div class="bsi">✓</div>
+          <div class="bst">답변 이후 실행</div>
+          <div class="bsd">Galaxy에서는 음악 열기·일정 등록·알림 설정 등 <b>후속 Action으로 연결</b>해 행동 단계를 줄인다.</div>
+        </div>
+      </div>
+
+      <div class="corebar">
+        <div class="ct"><b>사용성 핵심 가치</b> — 기억·검색·전환 비용 감소 → 즉시 이해·저장·실행 경험 제공</div>
+        <div class="ctag">Listen → Ask → Act</div>
+      </div>
     </div>
     <div class="brandmini"><span class="dot"></span>EXPECTED EFFECTS ②</div>
+  </section>
+
+  <!-- 10 · EXPECTED EFFECTS ③ product lineup -->
+  <section class="slide" data-no="10">
+    <div class="pad">
+      <div class="kicker">Slide 10 · Expected Effects ③</div>
+      <h2 class="stitle">당사 제품군 <span class="hl">확대 적용</span> 효과</h2>
+      <p class="ssub">BudsAI를 Buds 단일 기능이 아닌 <b>Galaxy 생태계 확장형 Audio AI 경험</b>으로 적용.</p>
+
+      <div class="bsgrid" style="grid-template-columns:repeat(3,1fr);grid-template-rows:auto auto">
+        <div class="bscard blue">
+          <div class="bsi">B</div>
+          <div class="bst">Buds 라인업 가치 상승</div>
+          <div class="bsd">Buds3/Buds Pro 후속의 <b>핵심 차별화 기능</b>으로 탑재 → 무선 이어폰을 "AI 청취 어시스턴트"로 포지셔닝 전환.</div>
+        </div>
+        <div class="bscard blue">
+          <div class="bsi">G</div>
+          <div class="bst">Galaxy 생태계 락인 강화</div>
+          <div class="bsd">폰·워치·태블릿·TV·차량(One UI Auto)에 컴패니언 확장 → "삼성을 쓰면 BudsAI가 더 똑똑하게" <b>Galaxy 구매 동인</b>.</div>
+        </div>
+        <div class="bscard blue">
+          <div class="bsi">S</div>
+          <div class="bst">Bixby·SmartThings 재활성화</div>
+          <div class="bsd">기존 자산(Bixby NLU·SmartThings·Wearable) 재사용 → <b>신규 인프라 투자 최소</b>.</div>
+        </div>
+        <div class="bscard">
+          <div class="bsi">↔</div>
+          <div class="bst">타사 호환으로 저변 확대</div>
+          <div class="bsd">비-Galaxy 호스트도 동작 → <b>진입 마찰 0</b>. 이후 Galaxy 특화 UX로 자연스러운 업셀.</div>
+        </div>
+        <div class="bscard">
+          <div class="bsi">＋</div>
+          <div class="bst">새 호환 기기 즉시 적용</div>
+          <div class="bsd">표준 BT PAN 기반 → 향후 갤럭시 차량·TV·웨어러블 등 <b>BT+인터넷 신제품에 추가 개발 없이</b> 적용.</div>
+        </div>
+        <div class="bscard">
+          <div class="bsi">D</div>
+          <div class="bst">데이터 자산화</div>
+          <div class="bsd">(동의 하) 음성 의도 분류·환경음 인식 데이터 축적 → <b>온디바이스 AI 모델 학습 자원</b>.</div>
+        </div>
+      </div>
+    </div>
+    <div class="brandmini"><span class="dot"></span>EXPECTED EFFECTS ③</div>
+  </section>
+
+  <!-- 11 · EXPECTED EFFECTS ④ revenue / service -->
+  <section class="slide" data-no="11">
+    <div class="pad">
+      <div class="kicker">Slide 11 · Expected Effects ④</div>
+      <h2 class="stitle">신규 <span class="hl">수익·서비스</span> 기회</h2>
+      <p class="ssub">생태계 락인·데이터 자산화(앞 장)에 더해, BudsAI가 직접 만들어내는 수익 모델.</p>
+
+      <div class="bsgrid three">
+        <div class="bscard">
+          <div class="bsi">🔁</div>
+          <div class="bst">제휴 · 트래픽 전환</div>
+          <div class="bsd">찾아준 곡을 <b>바로 스트리밍 앱에서 듣도록 연결</b>. "방금 듣던 곡"이라 전환율이 높아 음악 서비스 제휴 수익으로.</div>
+        </div>
+        <div class="bscard">
+          <div class="bsi">⭐</div>
+          <div class="bst">구독 · 프리미엄</div>
+          <div class="bsd">기본은 무료, <b>무제한 보관·요약·실시간 통역</b>은 유료 구독(갤럭시 AI 구독에 포함). AI 위임 비용도 회수.</div>
+        </div>
+        <div class="bscard">
+          <div class="bsi">🏢</div>
+          <div class="bst">B2B 솔루션 납품</div>
+          <div class="bsd">오디오 질문-응답 파이프라인을 <b>차량·대중교통·매장 등에 솔루션으로 제공</b>. 청각 보조(공공·의료) 패키징도 가능.</div>
+        </div>
+      </div>
+
+      <div class="corebar" style="margin-top:16px">
+        <div class="ct"><b>수익화 원칙</b> — 들은 내용을 광고에 쓰는 인상은 신뢰를 깨므로, 제휴·데이터는 <b>동의 받은 경우에만 익명으로</b>. 주 수익은 기기 차별화·구독처럼 사용자에게도 이득인 방향에 둔다.</div>
+        <div class="ctag" style="background:linear-gradient(135deg,var(--amber),var(--pink))">User-aligned</div>
+      </div>
+    </div>
+    <div class="brandmini"><span class="dot"></span>EXPECTED EFFECTS ④</div>
   </section>
 
 </div>
