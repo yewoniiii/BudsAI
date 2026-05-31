@@ -29,7 +29,7 @@
   }
   @media (max-width:1340px){.slide{transform:scale(var(--s,1));transform-origin:top center}}
   .pad{position:absolute;inset:0;padding:42px 50px}
-  .slide::after{content:attr(data-no) " / 11";position:absolute;bottom:18px;right:24px;font-family:var(--mono);font-size:12px;color:var(--dim);letter-spacing:.08em}
+  .slide::after{content:attr(data-no) " / 12";position:absolute;bottom:18px;right:24px;font-family:var(--mono);font-size:12px;color:var(--dim);letter-spacing:.08em}
   .brandmini{position:absolute;bottom:16px;left:50px;display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.14em}
   .brandmini .dot{width:8px;height:8px;border-radius:3px;background:linear-gradient(135deg,var(--cyan),var(--blue))}
 
@@ -224,7 +224,7 @@
   .bscard .bsi{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:14px;font-weight:700;background:rgba(63,224,197,.12);color:var(--cyan);border:1px solid rgba(63,224,197,.25);font-family:var(--mono)}
   .bscard.blue .bsi{background:rgba(91,157,255,.12);color:var(--blue);border-color:rgba(91,157,255,.25)}
   .bscard .bst{font-size:13px;font-weight:700;margin-top:9px;line-height:1.3}
-  .bscard .bsd{font-family:var(--kr);font-size:11px;color:var(--mut);line-height:1.55;margin-top:6px}
+  .bscard .bsd{font-family:var(--kr);font-size:12px;color:var(--mut);line-height:1.6;margin-top:7px}
   .bscard .bsd b{color:var(--ink)}
   .corebar{margin-top:14px;border:1px solid rgba(63,224,197,.3);border-radius:11px;padding:11px 16px;background:linear-gradient(110deg,rgba(63,224,197,.1),rgba(91,157,255,.05));display:flex;align-items:center;gap:14px}
   .corebar .ct{font-family:var(--kr);font-size:12.5px;color:var(--ink);line-height:1.5;flex:1}
@@ -247,6 +247,121 @@
   .voidcard.gap .vl li::before{content:'✕';position:absolute;left:0;top:0;color:var(--pink);font-size:9px}
   .voidcard.lead .vl li::before{content:'✓';position:absolute;left:0;top:0;color:var(--cyan);font-size:10px}
   .voidcard .vl li b{color:var(--ink)}
+
+  /* ---- module sequence diagram (SVG-like via grid) ---- */
+  .seqdg{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:18px 20px 14px;background:linear-gradient(170deg,var(--panel),transparent)}
+  .seqlanes{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-bottom:6px}
+  .seqlane{text-align:center}
+  .seqlane .ln{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:6px 12px;border-radius:9px;border:1px solid var(--line)}
+  .seqlane.buds .ln{background:rgba(126,231,135,.14);color:var(--green);border-color:rgba(126,231,135,.3)}
+  .seqlane.srv .ln{background:rgba(255,180,84,.14);color:var(--amber);border-color:rgba(255,180,84,.3)}
+  .seqlane.gem .ln{background:rgba(91,157,255,.14);color:var(--blue);border-color:rgba(91,157,255,.3)}
+  .seqlane.shz .ln{background:rgba(255,126,182,.14);color:var(--pink);border-color:rgba(255,126,182,.3)}
+  .seqlane.phn .ln{background:rgba(180,140,255,.14);color:var(--violet);border-color:rgba(180,140,255,.3)}
+  .seqlane .lr{font-family:var(--mono);font-size:8px;color:var(--dim);letter-spacing:.06em;margin-top:3px}
+  .seqmsg{display:grid;grid-template-columns:repeat(5,1fr);align-items:center;min-height:30px;position:relative}
+  .seqmsg .mline{grid-column:var(--from)/var(--to);height:0;border-top:1.5px solid var(--mc,var(--mut));position:relative;margin:0 8px}
+  .seqmsg .mline.dash{border-top-style:dashed}
+  .seqmsg .mline .lbl{position:absolute;left:50%;transform:translateX(-50%);top:-15px;font-family:var(--kr);font-size:9.5px;color:var(--ink);white-space:nowrap;background:var(--panel);padding:0 6px}
+  .seqmsg .mline .lbl .c{font-family:var(--mono);font-size:8px;color:var(--green)}
+  .seqmsg .mline::after{content:'';position:absolute;width:7px;height:7px;border-top:1.5px solid var(--mc,var(--mut));border-right:1.5px solid var(--mc,var(--mut));top:-3.5px}
+  .seqmsg .mline.r::after{right:0;transform:rotate(45deg)}
+  .seqmsg .mline.l::after{left:0;transform:rotate(-135deg)}
+  .seqmsg .step{position:absolute;left:0;font-family:var(--mono);font-size:8.5px;color:var(--dim);top:50%;transform:translateY(-50%)}
+  .seqnote-r{margin-top:10px;font-family:var(--kr);font-size:11px;color:var(--mut);line-height:1.55}
+  .seqnote-r b{color:var(--ink)}
+
+  /* ---- friendly scenario flow (non-technical) ---- */
+  .scn-wrap{display:grid;grid-template-columns:300px 1fr;gap:22px;margin-top:16px;align-items:start}
+  .scn-phone{border:1px solid var(--line);border-radius:18px;padding:16px;background:linear-gradient(180deg,#11192a,#0c1320)}
+  .scn-bubble{background:#fff;border-radius:14px;padding:14px 15px;font-family:var(--kr);font-size:12px;line-height:1.7;color:#3a3f47}
+  .scn-bubble .hl-p{color:#7c6cff;font-weight:700}
+  .scn-bubble .hl-g{color:#22a06b;font-weight:700}
+  .scn-cap{font-family:var(--mono);font-size:9px;letter-spacing:.06em;color:var(--dim);margin-top:10px;text-align:center}
+  .scn-cards{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+  .scn-cards .sct{font-family:var(--kr);font-size:11.5px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:7px;margin-bottom:2px}
+  .scn-card{background:linear-gradient(110deg,rgba(180,140,255,.16),rgba(91,157,255,.1));border:1px solid rgba(180,140,255,.3);border-radius:22px;padding:9px 14px;font-family:var(--kr);font-size:11.5px;color:var(--ink);display:flex;align-items:center;gap:9px}
+  .scn-card .ci{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11px;background:rgba(255,255,255,.12)}
+
+  /* steps on the right */
+  .scn-steps{display:flex;flex-direction:column;gap:0;position:relative}
+  .scn-step{display:grid;grid-template-columns:38px 1fr;gap:14px;padding:0 0 16px;position:relative}
+  .scn-step:last-child{padding-bottom:0}
+  .scn-step::before{content:'';position:absolute;left:18px;top:34px;bottom:-2px;width:2px;background:linear-gradient(180deg,var(--cyan),rgba(63,224,197,.15))}
+  .scn-step:last-child::before{display:none}
+  .scn-step .sn{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:18px;background:var(--panel2);border:1px solid var(--line);z-index:1}
+  .scn-step.k1 .sn{border-color:rgba(255,180,84,.4);background:rgba(255,180,84,.1)}
+  .scn-step.k2 .sn{border-color:rgba(91,157,255,.4);background:rgba(91,157,255,.1)}
+  .scn-step.k3 .sn{border-color:rgba(180,140,255,.4);background:rgba(180,140,255,.1)}
+  .scn-step .sc .h{font-size:14px;font-weight:700;color:var(--ink)}
+  .scn-step .sc .h .who{font-family:var(--mono);font-size:8.5px;font-weight:400;letter-spacing:.04em;color:var(--dim);margin-left:8px;border:1px solid var(--line);border-radius:20px;padding:2px 8px}
+  .scn-step .sc .d{font-family:var(--kr);font-size:11.5px;color:var(--mut);line-height:1.55;margin-top:4px}
+  .scn-step .sc .d b{color:var(--ink)}
+  .scn-keyrow{margin-top:14px;border:1px solid rgba(63,224,197,.3);border-radius:11px;padding:10px 16px;background:linear-gradient(110deg,rgba(63,224,197,.09),rgba(91,157,255,.05));font-family:var(--kr);font-size:11.5px;color:var(--mut);line-height:1.55}
+  .scn-keyrow b{color:var(--cyan)}
+
+  /* ---- action item matching slide ---- */
+  .am-wrap{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:16px;align-items:start}
+  .am-panel{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:linear-gradient(170deg,var(--panel),transparent)}
+  .am-panel .amh{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--cyan);text-transform:uppercase;margin-bottom:10px}
+  /* transcript with highlighted spans */
+  .am-script{font-family:var(--kr);font-size:13px;line-height:2.1;color:var(--mut)}
+  .hl-span{border-radius:5px;padding:2px 6px;font-weight:700;position:relative}
+  .hl-span.p{background:rgba(180,140,255,.2);color:#cdb8ff;border:1px solid rgba(180,140,255,.4)}
+  .hl-span.g{background:rgba(126,231,135,.18);color:#9ff0a8;border:1px solid rgba(126,231,135,.4)}
+  .hl-span.b{background:rgba(91,157,255,.18);color:#9cc0ff;border:1px solid rgba(91,157,255,.4)}
+  .hl-span .sp{position:absolute;top:-9px;left:-7px;width:16px;height:16px;border-radius:50%;font-family:var(--mono);font-size:9px;font-weight:700;display:grid;place-items:center;color:#04121a}
+  .hl-span.p .sp{background:#b48cff} .hl-span.g .sp{background:#7ee787} .hl-span.b .sp{background:#5b9dff}
+  /* matched cards */
+  .am-cards{display:flex;flex-direction:column;gap:10px}
+  .am-card{border-radius:12px;padding:11px 14px;display:flex;align-items:center;gap:11px;border:1px solid var(--line)}
+  .am-card.p{background:rgba(180,140,255,.1);border-color:rgba(180,140,255,.35)}
+  .am-card.g{background:rgba(126,231,135,.09);border-color:rgba(126,231,135,.35)}
+  .am-card.b{background:rgba(91,157,255,.09);border-color:rgba(91,157,255,.35)}
+  .am-card .amn{width:20px;height:20px;border-radius:50%;font-family:var(--mono);font-size:10px;font-weight:700;display:grid;place-items:center;color:#04121a;flex:0 0 20px}
+  .am-card.p .amn{background:#b48cff} .am-card.g .amn{background:#7ee787} .am-card.b .amn{background:#5b9dff}
+  .am-card .amt{flex:1}
+  .am-card .amt .t1{font-family:var(--kr);font-size:12.5px;font-weight:700;color:var(--ink)}
+  .am-card .amt .t2{font-family:var(--mono);font-size:8.5px;color:var(--dim);margin-top:2px}
+  .am-card .amapp{font-family:var(--mono);font-size:8.5px;color:var(--mut);border:1px solid var(--line);border-radius:20px;padding:3px 9px;white-space:nowrap}
+  /* mini 3-step under */
+  .am-how{margin-top:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .am-how .ams{border:1px solid var(--line);border-radius:11px;padding:12px 14px;background:linear-gradient(165deg,var(--panel),transparent)}
+  .am-how .ams .n{font-family:var(--mono);font-size:10px;color:var(--cyan)}
+  .am-how .ams .h{font-size:12.5px;font-weight:700;margin:5px 0 4px}
+  .am-how .ams .d{font-family:var(--kr);font-size:10.5px;color:var(--mut);line-height:1.5}
+  .am-how .ams .d b{color:var(--ink)}
+
+  /* ---- module node-flow diagram (image-style) ---- */
+  .mflow{margin-top:18px;position:relative}
+  /* main horizontal row: 4 nodes + 3 arrow gaps */
+  .mrow{display:grid;grid-template-columns:1fr 92px 1fr 92px 1fr 92px 1fr;align-items:center}
+  .mnode{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:linear-gradient(180deg,var(--panel2),var(--panel));display:flex;flex-direction:column;align-self:stretch}
+  .mnode .mhd{padding:10px 14px;font-weight:700;font-size:13.5px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+  .mnode.buds .mhd{background:linear-gradient(150deg,rgba(126,231,135,.16),transparent);color:var(--green)}
+  .mnode.srv .mhd{background:linear-gradient(150deg,rgba(255,180,84,.16),transparent);color:var(--amber)}
+  .mnode.gem .mhd{background:linear-gradient(150deg,rgba(91,157,255,.16),transparent);color:var(--blue)}
+  .mnode.shz .mhd{background:linear-gradient(150deg,rgba(255,126,182,.16),transparent);color:var(--pink)}
+  .mnode.phn .mhd{background:linear-gradient(150deg,rgba(180,140,255,.16),transparent);color:var(--violet)}
+  .mnode .mhd .sub{margin-left:auto;font-family:var(--mono);font-size:7.5px;font-weight:400;color:var(--dim);letter-spacing:.03em}
+  .mnode .mbd{padding:11px 13px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .mstep{display:flex;gap:8px;align-items:flex-start}
+  .mstep .mn{flex:0 0 18px;width:18px;height:18px;border-radius:50%;font-family:var(--mono);font-size:9px;font-weight:700;display:grid;place-items:center;color:#04121a}
+  .mstep.b .mn{background:var(--green)} .mstep.s .mn{background:var(--amber)} .mstep.g .mn{background:var(--blue)} .mstep.z .mn{background:var(--pink)} .mstep.p .mn{background:var(--violet)}
+  .mstep .mt{font-family:var(--kr);font-size:10.5px;color:var(--mut);line-height:1.5;flex:1}
+  .mstep .mt b{color:var(--ink)}
+  .mstep .mt i{color:var(--dim);font-style:normal;font-size:9.5px}
+  /* arrow gap column */
+  .mgap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px}
+  .mchip{font-family:var(--kr);font-size:9.5px;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:20px;padding:4px 9px;display:flex;align-items:center;gap:5px;white-space:nowrap}
+  .mchip .mnn{width:14px;height:14px;border-radius:50%;font-family:var(--mono);font-size:8px;font-weight:700;display:grid;place-items:center;color:#04121a;flex:0 0 14px}
+  .mchip.fwd{border-color:rgba(255,180,84,.35)} .mchip.fwd .mnn{background:var(--amber)}
+  .mchip.bwd{border-color:rgba(91,157,255,.35)} .mchip.bwd .mnn{background:var(--blue)}
+  .mchip .ar{color:var(--dim);font-size:10px}
+  /* shazam branch above gem */
+  .mshz-wrap{display:flex;flex-direction:column;gap:9px}
+  .mbranch{display:flex;align-items:center;justify-content:center;gap:5px;font-family:var(--kr);font-size:9px;color:var(--pink)}
+  .mbranch .mnn{width:13px;height:13px;border-radius:50%;font-family:var(--mono);font-size:7.5px;font-weight:700;display:grid;place-items:center;color:#04121a;background:var(--pink);flex:0 0 13px}
   .bcard .bd b{color:var(--ink)}
   .bcard.accent{border-color:rgba(63,224,197,.35);background:linear-gradient(165deg,rgba(63,224,197,.07),transparent)}
   .bcard.blue{border-color:rgba(91,157,255,.3);background:linear-gradient(165deg,rgba(91,157,255,.06),transparent)}
@@ -267,7 +382,7 @@
 <body>
 <div class="stage" id="stage">
 
-  <!-- 01 PIPELINE -->
+  <!-- 03 PIPELINE -->
   <section class="slide" data-no="01">
     <div class="pad">
       <div class="kicker">Slide 1 · Server Pipeline</div>
@@ -386,10 +501,120 @@
     <div class="brandmini"><span class="dot"></span>DELEGATION CONTRACT</div>
   </section>
 
-  <!-- 03 · SEQUENCE (3 task types) -->
+  <!-- 03 · MODULE SEQUENCE DIAGRAM -->
   <section class="slide" data-no="03">
     <div class="pad">
-      <div class="kicker">Slide 3 · Interaction Sequence</div>
+      <div class="kicker">Slide 3 · Module Sequence</div>
+      <h2 class="stitle">모듈 간 <span class="hl">시퀀스 다이어그램</span> — 분기 포함 전체</h2>
+
+      <svg viewBox="0 0 1180 600" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;margin-top:14px;font-family:var(--disp)">
+        <defs>
+          <marker id="ah" markerWidth="10" markerHeight="10" refX="7.5" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+        </defs>
+
+        <g text-anchor="middle">
+          <g><rect x="40" y="6" width="130" height="44" rx="12" fill="rgba(126,231,135,.12)" stroke="rgba(126,231,135,.45)" stroke-width="1.2"/>
+            <text x="105" y="27" font-size="13" font-weight="700" fill="#7ee787">🎧 Buds</text>
+            <text x="105" y="42" font-size="8.5" fill="#5e6f8a">포장·전송·재생</text></g>
+          <g><rect x="270" y="6" width="150" height="44" rx="12" fill="rgba(255,180,84,.12)" stroke="rgba(255,180,84,.45)" stroke-width="1.2"/>
+            <text x="345" y="27" font-size="13" font-weight="700" fill="#ffb454">☁ BudsAI 서버</text>
+            <text x="345" y="42" font-size="8.5" fill="#5e6f8a">오케스트레이터</text></g>
+          <g><rect x="510" y="6" width="180" height="44" rx="12" fill="rgba(91,157,255,.12)" stroke="rgba(91,157,255,.45)" stroke-width="1.2"/>
+            <text x="600" y="27" font-size="13" font-weight="700" fill="#5b9dff">🤖 Gemini / Galaxy AI</text>
+            <text x="600" y="42" font-size="8.5" fill="#5e6f8a">분석·추론 위임처</text></g>
+          <g><rect x="765" y="6" width="140" height="44" rx="12" fill="rgba(255,126,182,.12)" stroke="rgba(255,126,182,.45)" stroke-width="1.2"/>
+            <text x="835" y="27" font-size="13" font-weight="700" fill="#ff7eb6">🎵 Shazam</text>
+            <text x="835" y="42" font-size="8.5" fill="#5e6f8a">음악 식별 API</text></g>
+          <g><rect x="1010" y="6" width="140" height="44" rx="12" fill="rgba(180,140,255,.12)" stroke="rgba(180,140,255,.45)" stroke-width="1.2"/>
+            <text x="1080" y="27" font-size="13" font-weight="700" fill="#b48cff">📱 Phone / Host</text>
+            <text x="1080" y="42" font-size="8.5" fill="#5e6f8a">후처리·재생</text></g>
+        </g>
+        <g stroke="#2a3850" stroke-width="1.3">
+          <line x1="105" y1="50" x2="105" y2="588"/>
+          <line x1="345" y1="50" x2="345" y2="588"/>
+          <line x1="600" y1="50" x2="600" y2="588"/>
+          <line x1="835" y1="50" x2="835" y2="588"/>
+          <line x1="1080" y1="50" x2="1080" y2="588"/>
+        </g>
+
+        <!-- COMMON 1-3 -->
+        <line x1="105" y1="86" x2="338" y2="86" stroke="#7ee787" stroke-width="2" marker-end="url(#ah)"/>
+        <g><circle cx="118" cy="86" r="9" fill="#7ee787"/><text x="118" y="89.5" font-size="10" font-weight="700" fill="#04121a" text-anchor="middle">1</text></g>
+        <text x="225" y="79" font-size="10.5" fill="#c9d4e3" text-anchor="middle">LC3 3트랙 + 트리거</text>
+        <line x1="345" y1="118" x2="593" y2="118" stroke="#ffb454" stroke-width="2" marker-end="url(#ah)"/>
+        <g><circle cx="358" cy="118" r="9" fill="#ffb454"/><text x="358" y="121.5" font-size="10" font-weight="700" fill="#04121a" text-anchor="middle">2</text></g>
+        <text x="475" y="111" font-size="10.5" fill="#c9d4e3" text-anchor="middle">원본 3트랙 위임</text>
+        <rect x="512" y="128" width="176" height="22" rx="7" fill="rgba(91,157,255,.14)" stroke="rgba(91,157,255,.35)"/>
+        <text x="600" y="143" font-size="9" fill="#9cc0ff" text-anchor="middle">STT · 연관도 · 분류 (1회 추론)</text>
+        <line x1="600" y1="172" x2="352" y2="172" stroke="#5b9dff" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+        <g><circle cx="587" cy="172" r="9" fill="#5b9dff"/><text x="587" y="175.5" font-size="10" font-weight="700" fill="#04121a" text-anchor="middle">3</text></g>
+        <text x="476" y="165" font-size="10.5" fill="#c9d4e3" text-anchor="middle">분류 결과 {needs_audio_ref, action…}</text>
+
+        <!-- ALT FRAME (action) -->
+        <rect x="60" y="186" width="1080" height="276" rx="10" fill="rgba(63,224,197,.03)" stroke="rgba(63,224,197,.45)" stroke-width="1.2"/>
+        <path d="M60 186 h62 v16 l-8 8 h-54 z" fill="#3fe0c5"/>
+        <text x="78" y="199" font-size="10" font-weight="800" fill="#04121a">ALT</text>
+        <text x="132" y="199" font-size="10" fill="#3fe0c5" font-weight="600">action 분류 결과에 따라 분기</text>
+
+        <rect x="74" y="210" width="148" height="20" rx="6" fill="rgba(255,126,182,.14)" stroke="rgba(255,126,182,.35)"/>
+        <text x="148" y="224" font-size="9.5" font-weight="700" fill="#ff7eb6" text-anchor="middle">음악 task · needs_shazam</text>
+        <line x1="345" y1="250" x2="828" y2="250" stroke="#ffb454" stroke-width="2" marker-end="url(#ah)"/>
+        <g><circle cx="358" cy="250" r="9" fill="#ffb454"/><text x="358" y="253.5" font-size="10" font-weight="700" fill="#04121a" text-anchor="middle">4</text></g>
+        <text x="590" y="243" font-size="10.5" fill="#c9d4e3" text-anchor="middle">곡 조회 (target 트랙 오디오)</text>
+        <line x1="835" y1="280" x2="352" y2="280" stroke="#ff7eb6" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+        <g><circle cx="822" cy="280" r="9" fill="#ff7eb6"/><text x="822" y="283.5" font-size="10" font-weight="700" fill="#04121a" text-anchor="middle">5</text></g>
+        <text x="590" y="273" font-size="10.5" fill="#c9d4e3" text-anchor="middle">곡 메타 {title, artist, album}</text>
+        <line x1="345" y1="310" x2="593" y2="310" stroke="#ffb454" stroke-width="2" marker-end="url(#ah)"/>
+        <g><circle cx="358" cy="310" r="9" fill="#ffb454"/><text x="358" y="313.5" font-size="10" font-weight="700" fill="#04121a" text-anchor="middle">6</text></g>
+        <text x="476" y="303" font-size="10.5" fill="#c9d4e3" text-anchor="middle">곡 메타 재위임</text>
+        <rect x="512" y="320" width="176" height="20" rx="7" fill="rgba(91,157,255,.14)" stroke="rgba(91,157,255,.35)"/>
+        <text x="600" y="334" font-size="9" fill="#9cc0ff" text-anchor="middle">답변 + Action Item 종합</text>
+        <line x1="600" y1="362" x2="352" y2="362" stroke="#5b9dff" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+        <g><circle cx="587" cy="362" r="9" fill="#5b9dff"/><text x="587" y="365.5" font-size="10" font-weight="700" fill="#04121a" text-anchor="middle">7</text></g>
+        <text x="476" y="355" font-size="10.5" fill="#c9d4e3" text-anchor="middle">answer + action_items[]</text>
+
+        <line x1="66" y1="378" x2="1134" y2="378" stroke="#2a3850" stroke-width="1" stroke-dasharray="4 4"/>
+        <text x="78" y="372" font-size="9" fill="#5e6f8a">─ 또는 ─</text>
+        <rect x="74" y="388" width="196" height="20" rx="6" fill="rgba(91,157,255,.14)" stroke="rgba(91,157,255,.35)"/>
+        <text x="172" y="402" font-size="9.5" font-weight="700" fill="#5b9dff" text-anchor="middle">앱연동 task · ③에서 slots 완비</text>
+        <text x="476" y="402" font-size="10" fill="#8b9bb4" text-anchor="middle">Shazam·재위임 없음 → 곧장 ⑧ 수렴</text>
+
+        <line x1="66" y1="418" x2="1134" y2="418" stroke="#2a3850" stroke-width="1" stroke-dasharray="4 4"/>
+        <text x="78" y="412" font-size="9" fill="#5e6f8a">─ 또는 ─</text>
+        <rect x="74" y="430" width="168" height="20" rx="6" fill="rgba(126,231,135,.14)" stroke="rgba(126,231,135,.35)"/>
+        <text x="158" y="444" font-size="9.5" font-weight="700" fill="#7ee787" text-anchor="middle">단순 질의응답 · 기본값</text>
+        <text x="476" y="444" font-size="10" fill="#8b9bb4" text-anchor="middle">③ 회신에 answer 포함 → 추가 호출 없음</text>
+
+        <!-- converge 8 -->
+        <line x1="345" y1="488" x2="1073" y2="488" stroke="#ffb454" stroke-width="2" marker-end="url(#ah)"/>
+        <g><circle cx="358" cy="488" r="9" fill="#ffb454"/><text x="358" y="491.5" font-size="10" font-weight="700" fill="#04121a" text-anchor="middle">8</text></g>
+        <text x="710" y="481" font-size="10.5" fill="#c9d4e3" text-anchor="middle">응답 패킷 (session_id 매칭)</text>
+
+        <!-- ALT FRAME (host_type) -->
+        <rect x="60" y="500" width="1080" height="86" rx="10" fill="rgba(180,140,255,.03)" stroke="rgba(180,140,255,.45)" stroke-width="1.2"/>
+        <path d="M60 500 h62 v16 l-8 8 h-54 z" fill="#b48cff"/>
+        <text x="78" y="513" font-size="10" font-weight="800" fill="#04121a">ALT</text>
+        <text x="132" y="513" font-size="10" fill="#b48cff" font-weight="600">host_type에 따라 분기</text>
+        <rect x="980" y="520" width="178" height="20" rx="7" fill="rgba(180,140,255,.14)" stroke="rgba(180,140,255,.35)"/>
+        <text x="1069" y="534" font-size="9" fill="#cdb8ff" text-anchor="middle">[Galaxy] Now brief·카드·폰 TTS</text>
+        <line x1="1080" y1="556" x2="113" y2="556" stroke="#b48cff" stroke-width="2" marker-end="url(#ah)"/>
+        <g><circle cx="1067" cy="556" r="9" fill="#b48cff"/><text x="1067" y="559.5" font-size="10" font-weight="700" fill="#04121a" text-anchor="middle">9</text></g>
+        <text x="590" y="549" font-size="10.5" fill="#c9d4e3" text-anchor="middle">TTS 음성 + Action Item 카드 → 버즈</text>
+        <line x1="345" y1="578" x2="113" y2="578" stroke="#ffb454" stroke-width="2" marker-end="url(#ah)"/>
+        <g><circle cx="358" cy="578" r="9" fill="#ffb454"/><text x="358" y="581.5" font-size="9" font-weight="700" fill="#04121a" text-anchor="middle">9ʹ</text></g>
+        <text x="225" y="571" font-size="10" fill="#8b9bb4" text-anchor="middle">서버 TTS</text>
+        <text x="760" y="571" font-size="9.5" fill="#5e6f8a" text-anchor="middle">[Other hosts] 호스트는 passthrough · 카드/앱연동 없음</text>
+      </svg>
+
+      <div class="seqnote-r"><b>읽는 법:</b> 실선=요청, 점선=회신. <b>①~③ 공통</b>(수신→위임→분류) 이후 첫 <b>ALT(action)</b>에서 음악(④~⑦ Shazam 왕복+재위임)·앱연동(바로 수렴)·단순질의(③에 answer 포함)로 갈리고, <b>⑧ 수렴</b> 뒤 두 번째 <b>ALT(host_type)</b>에서 Galaxy(⑨ 카드+폰 TTS)·Other hosts(⑨ʹ 서버 TTS·passthrough)로 다시 갈린다.</div>
+    </div>
+    <div class="brandmini"><span class="dot"></span>MODULE SEQUENCE</div>
+  </section>
+
+  <!-- 04 · SEQUENCE (task types) -->
+  <section class="slide" data-no="04">
+    <div class="pad">
+      <div class="kicker">Slide 4 · Interaction Sequence</div>
       <h2 class="stitle">task 종류에 따라 <span class="hl">처리 흐름</span>이 어떻게 달라질까?</h2>
       <p class="ssub">서버는 판단하지 않으므로, 회신값(needs_audio_ref·needs_shazam·action)에 따라 처리 경로가 달라진다. Galaxy 경로 기준 4가지 갈래.</p>
 
@@ -472,10 +697,10 @@
     <div class="brandmini"><span class="dot"></span>INTERACTION SEQUENCE</div>
   </section>
 
-  <!-- 04 TECH ① align & route -->
-  <section class="slide" data-no="04">
+  <!-- 05 TECH ① align & route -->
+  <section class="slide" data-no="05">
     <div class="pad">
-      <div class="kicker">Slide 4 · Tech per Process</div>
+      <div class="kicker">Slide 5 · Tech per Process</div>
       <h2 class="stitle">프로세스별 <span class="hl">기술</span> ① 정렬 · 위임 · 라우팅</h2>
       <p class="ssub">"무엇을 듣고 있었나"와 "지금 묻는 게 그것과 관련 있나"를 푸는 단계. 각 기술이 맡는 역할을 먼저.</p>
       <div class="techlist">
@@ -533,10 +758,10 @@
     <div class="brandmini"><span class="dot"></span>TECH · DELEGATE &amp; ROUTE</div>
   </section>
 
-  <!-- 05 TECH ② analyze & synth -->
-  <section class="slide" data-no="05">
+  <!-- 06 TECH ② analyze & synth -->
+  <section class="slide" data-no="06">
     <div class="pad">
-      <div class="kicker">Slide 5 · Tech per Process</div>
+      <div class="kicker">Slide 6 · Tech per Process</div>
       <h2 class="stitle">프로세스별 <span class="hl">기술</span> ② 분석 · 추론 · 합성</h2>
       <p class="ssub">3트랙을 각각 분석해 의도를 종합하고, 경로에 맞는 응답을 만든다.</p>
       <div class="techlist">
@@ -618,10 +843,10 @@
     <div class="brandmini"><span class="dot"></span>TECH · ANALYZE &amp; SYNTH</div>
   </section>
 
-  <!-- 06 · DEVICE POST-PROCESSING -->
-  <section class="slide" data-no="06">
+  <!-- 07 · DEVICE POST-PROCESSING -->
+  <section class="slide" data-no="07">
     <div class="pad">
-      <div class="kicker">Slide 6 · Result Handling</div>
+      <div class="kicker">Slide 7 · Result Handling</div>
       <h2 class="stitle">분석 이후 — 디바이스에서 <span class="hl">결과 처리</span></h2>
       <p class="ssub">서버 분석이 끝난 뒤, Galaxy Phone은 능동적으로 후처리하고 Other hosts는 단순 통로(passthrough) 역할만 한다.</p>
 
@@ -662,10 +887,10 @@
     <div class="brandmini"><span class="dot"></span>RESULT HANDLING</div>
   </section>
 
-  <!-- 07 COMPARE -->
-  <section class="slide" data-no="07">
+  <!-- 08 COMPARE -->
+  <section class="slide" data-no="08">
     <div class="pad">
-      <div class="kicker">Slide 7 · Path Comparison</div>
+      <div class="kicker">Slide 8 · Path Comparison</div>
       <h2 class="stitle">Galaxy Phone에서 <span class="hl">더 풍부한 경험</span>이 열린다</h2>
       <p class="ssub">같은 진입점이지만, Galaxy AI 생태계를 쓰는 Galaxy Phone은 Other hosts보다 훨씬 다양한 동작·저장·연동을 제공한다.</p>
       <div class="techlist" style="margin-top:14px"></div>
@@ -682,54 +907,51 @@
     <div class="brandmini"><span class="dot"></span>PATH COMPARISON</div>
   </section>
 
-  <!-- 08 · EXPECTED EFFECTS ① market leadership -->
-  <section class="slide" data-no="08">
+  <!-- 09 · EXPECTED EFFECTS ① market leadership -->
+  <section class="slide" data-no="09">
     <div class="pad">
-      <div class="kicker">Slide 8 · Expected Effects ①</div>
+      <div class="kicker">Slide 9 · Expected Effects ①</div>
       <h2 class="stitle">청각 맥락 기반 AI — <span class="hl">아직 없던 영역</span>의 선점</h2>
-      <p class="ssub">"내가 방금 들은 소리"를 맥락으로 삼아 사용자 맞춤 분석을 해주는 서비스는 아직 없다. BudsAI는 이 빈 영역을 먼저 정의한다.</p>
 
-      <div class="leadhero">
+      <div class="leadhero" style="margin-top:18px">
         <div class="lhlabel">First-mover · Category Definition</div>
-        <div class="lhtitle">기존 음성비서는 "내가 말한 것"만 듣는다.<br><span class="g">BudsAI는 "내가 듣고 있던 것"까지 이해한다.</span></div>
-        <div class="lhsub">Siri·Bixby·Gemini 같은 비서는 사용자의 <b>발화</b>를 입력으로 받지만, 그 순간 사용자가 <b>무엇을 듣고 있었는지(청각적 맥락)</b>는 알지 못한다. BudsAI는 버즈가 들고 있는 직전 사운드(음악·환경음·대화)를 발화와 결합해 분석하는, <b>청각 맥락 기반 맞춤형 AI 분석</b>이라는 새로운 카테고리를 연다.</div>
+        <div class="lhtitle">"내가 말한 것"만 듣는 비서를 넘어<br><span class="g">"내가 듣고 있던 것"까지 이해하는 AI</span></div>
       </div>
 
       <div class="voidrow">
         <div class="voidcard gap">
           <div class="vh">🚫 기존 서비스의 공백</div>
           <ul class="vl">
-            <li>음성비서는 <b>발화만</b> 입력 — 듣던 소리는 맥락에서 빠짐</li>
-            <li>음악 식별 앱은 곡만 찾고 <b>질의·행동과 분리</b></li>
-            <li>"방금 그거"를 <b>다시 설명</b>해야만 검색 가능</li>
+            <li><b>발화만</b> 입력 — 듣던 소리는 빠짐</li>
+            <li>음악 식별과 <b>행동이 분리</b></li>
+            <li>"방금 그거"를 <b>다시 설명</b> 필요</li>
           </ul>
         </div>
         <div class="voidcard lead">
-          <div class="vh">🚀 BudsAI의 리더십 포인트</div>
+          <div class="vh">🚀 BudsAI 리더십</div>
           <ul class="vl">
-            <li>청각 맥락 + 발화를 결합한 <b>맞춤형 분석</b>을 최초로 상용화</li>
-            <li>식별·질의·행동을 <b>하나의 경험</b>으로 통합</li>
-            <li>웨어러블 Audio AI 표준을 <b>삼성이 선점·정의</b></li>
+            <li>청각 맥락 + 발화 <b>최초 상용화</b></li>
+            <li>식별·질의·행동 <b>하나로 통합</b></li>
+            <li>웨어러블 Audio AI <b>표준 선점</b></li>
           </ul>
         </div>
       </div>
 
       <div class="corebar">
-        <div class="ct"><b>전략적 의미</b> — 경쟁사가 진입하기 전에 "청각 맥락 AI" 카테고리를 선점해, 후발 주자가 따라오는 <b>기준(de-facto standard)</b>을 삼성이 만든다.</div>
+        <div class="ct"><b>전략적 의미</b> — 경쟁사보다 먼저 "청각 맥락 AI" 카테고리 선점 → 삼성이 기준을 만든다</div>
         <div class="ctag">Category Leader</div>
       </div>
     </div>
     <div class="brandmini"><span class="dot"></span>EXPECTED EFFECTS ①</div>
   </section>
 
-  <!-- 09 · EXPECTED EFFECTS ② usability -->
-  <section class="slide" data-no="09">
+  <!-- 10 · EXPECTED EFFECTS ② usability -->
+  <section class="slide" data-no="10">
     <div class="pad">
-      <div class="kicker">Slide 9 · Expected Effects ②</div>
+      <div class="kicker">Slide 10 · Expected Effects ②</div>
       <h2 class="stitle">사용성 개선 — 듣던 순간을 <span class="hl">바로 묻고 실행</span>으로</h2>
-      <p class="ssub">"기억해서 검색하는 경험"을 "방금 들은 맥락에 바로 묻는 경험"으로 바꾼다.</p>
 
-      <div class="flowcmp">
+      <div class="flowcmp" style="margin-top:18px">
         <div class="flowbox old">
           <div class="fl">기존 사용 흐름</div>
           <div class="flowchain">
@@ -744,7 +966,7 @@
         <div class="flowbox new">
           <div class="fl">BudsAI 사용 흐름</div>
           <div class="flowchain">
-            <span class="fstep">롱프레스</span><span class="fsep">→</span>
+            <span class="fstep">인터랙션</span><span class="fsep">→</span>
             <span class="fstep">자연어 질문</span><span class="fsep">→</span>
             <span class="fstep">직전 사운드 분석</span><span class="fsep">→</span>
             <span class="fstep">답변 + Action</span>
@@ -756,22 +978,22 @@
         <div class="bscard">
           <div class="bsi">◎</div>
           <div class="bst">놓친 정보 회복</div>
-          <div class="bsd">지나가 버린 안내방송·대화·음악을 <b>직전 버퍼로 다시 확인</b>해 청각 정보의 일회성을 줄인다.</div>
+          <div class="bsd">안내방송·대화·음악을 <b>직전 버퍼로 다시 확인</b></div>
         </div>
         <div class="bscard">
           <div class="bsi">↯</div>
           <div class="bst">맥락형 질의</div>
-          <div class="bsd">"이 노래", "방금 그 말"처럼 검색어로 바꾸기 어려운 표현도 <b>직전 사운드와 결합</b>해 해석.</div>
+          <div class="bsd">"이 노래" 같은 표현도 <b>사운드와 결합 해석</b></div>
         </div>
         <div class="bscard">
           <div class="bsi">↺</div>
           <div class="bst">조작 부담 감소</div>
-          <div class="bsd">이동·운동·양손 사용 중에도 <b>화면 전환 없이</b> 버즈 interaction과 음성만으로 결과를 받는다.</div>
+          <div class="bsd">이동·운동 중 <b>화면 전환 없이</b> 음성만으로</div>
         </div>
         <div class="bscard">
           <div class="bsi">✓</div>
           <div class="bst">답변 이후 실행</div>
-          <div class="bsd">Galaxy에서는 음악 열기·일정 등록·알림 설정 등 <b>후속 Action으로 연결</b>해 행동 단계를 줄인다.</div>
+          <div class="bsd">음악·일정·알림 등 <b>후속 Action 연결</b></div>
         </div>
       </div>
 
@@ -783,76 +1005,74 @@
     <div class="brandmini"><span class="dot"></span>EXPECTED EFFECTS ②</div>
   </section>
 
-  <!-- 10 · EXPECTED EFFECTS ③ product lineup -->
-  <section class="slide" data-no="10">
+  <!-- 11 · EXPECTED EFFECTS ③ product lineup -->
+  <section class="slide" data-no="11">
     <div class="pad">
-      <div class="kicker">Slide 10 · Expected Effects ③</div>
+      <div class="kicker">Slide 11 · Expected Effects ③</div>
       <h2 class="stitle">당사 제품군 <span class="hl">확대 적용</span> 효과</h2>
-      <p class="ssub">BudsAI를 Buds 단일 기능이 아닌 <b>Galaxy 생태계 확장형 Audio AI 경험</b>으로 적용.</p>
 
-      <div class="bsgrid" style="grid-template-columns:repeat(3,1fr);grid-template-rows:auto auto">
+      <div class="bsgrid" style="grid-template-columns:repeat(3,1fr);grid-template-rows:auto auto;margin-top:18px">
         <div class="bscard blue">
           <div class="bsi">B</div>
           <div class="bst">Buds 라인업 가치 상승</div>
-          <div class="bsd">Buds3/Buds Pro 후속의 <b>핵심 차별화 기능</b>으로 탑재 → 무선 이어폰을 "AI 청취 어시스턴트"로 포지셔닝 전환.</div>
+          <div class="bsd">후속 모델 <b>핵심 차별화 기능</b> · "AI 청취 어시스턴트"</div>
         </div>
         <div class="bscard blue">
           <div class="bsi">G</div>
-          <div class="bst">Galaxy 생태계 락인 강화</div>
-          <div class="bsd">폰·워치·태블릿·TV·차량(One UI Auto)에 컴패니언 확장 → "삼성을 쓰면 BudsAI가 더 똑똑하게" <b>Galaxy 구매 동인</b>.</div>
+          <div class="bst">Galaxy 생태계 락인</div>
+          <div class="bsd">폰·워치·TV·차량 확장 → <b>Galaxy 구매 동인</b></div>
         </div>
         <div class="bscard blue">
           <div class="bsi">S</div>
           <div class="bst">Bixby·SmartThings 재활성화</div>
-          <div class="bsd">기존 자산(Bixby NLU·SmartThings·Wearable) 재사용 → <b>신규 인프라 투자 최소</b>.</div>
+          <div class="bsd">기존 자산 재사용 → <b>인프라 투자 최소</b></div>
         </div>
         <div class="bscard">
           <div class="bsi">↔</div>
-          <div class="bst">타사 호환으로 저변 확대</div>
-          <div class="bsd">비-Galaxy 호스트도 동작 → <b>진입 마찰 0</b>. 이후 Galaxy 특화 UX로 자연스러운 업셀.</div>
+          <div class="bst">타사 호환 저변 확대</div>
+          <div class="bsd">비-Galaxy도 동작 → <b>진입 마찰 0</b>, 이후 업셀</div>
         </div>
         <div class="bscard">
           <div class="bsi">＋</div>
-          <div class="bst">새 호환 기기 즉시 적용</div>
-          <div class="bsd">표준 BT PAN 기반 → 향후 갤럭시 차량·TV·웨어러블 등 <b>BT+인터넷 신제품에 추가 개발 없이</b> 적용.</div>
+          <div class="bst">신제품 즉시 적용</div>
+          <div class="bsd">표준 BT PAN → <b>추가 개발 없이</b> 확장</div>
         </div>
         <div class="bscard">
           <div class="bsi">D</div>
           <div class="bst">데이터 자산화</div>
-          <div class="bsd">(동의 하) 음성 의도 분류·환경음 인식 데이터 축적 → <b>온디바이스 AI 모델 학습 자원</b>.</div>
+          <div class="bsd">(동의 하) <b>온디바이스 AI 학습 자원</b></div>
         </div>
       </div>
     </div>
     <div class="brandmini"><span class="dot"></span>EXPECTED EFFECTS ③</div>
   </section>
 
-  <!-- 11 · EXPECTED EFFECTS ④ revenue / service -->
-  <section class="slide" data-no="11">
+  <!-- 12 · EXPECTED EFFECTS ④ revenue / service -->
+  <section class="slide" data-no="12">
     <div class="pad">
-      <div class="kicker">Slide 11 · Expected Effects ④</div>
+      <div class="kicker">Slide 12 · Expected Effects ④</div>
       <h2 class="stitle">신규 <span class="hl">수익·서비스</span> 기회</h2>
-      <p class="ssub">생태계 락인·데이터 자산화(앞 장)에 더해, BudsAI가 직접 만들어내는 수익 모델.</p>
 
-      <div class="bsgrid three">
+      <div class="bsgrid three" style="margin-top:18px">
         <div class="bscard">
           <div class="bsi">🔁</div>
           <div class="bst">제휴 · 트래픽 전환</div>
-          <div class="bsd">찾아준 곡을 <b>바로 스트리밍 앱에서 듣도록 연결</b>. "방금 듣던 곡"이라 전환율이 높아 음악 서비스 제휴 수익으로.</div>
+          <div class="bsd">곡 → <b>스트리밍 앱 연결</b> · 제휴 수익</div>
         </div>
         <div class="bscard">
           <div class="bsi">⭐</div>
           <div class="bst">구독 · 프리미엄</div>
-          <div class="bsd">기본은 무료, <b>무제한 보관·요약·실시간 통역</b>은 유료 구독(갤럭시 AI 구독에 포함). AI 위임 비용도 회수.</div>
+          <div class="bsd">고급 기능 유료화 · <b>갤럭시 AI 구독 번들</b></div>
         </div>
         <div class="bscard">
           <div class="bsi">🏢</div>
           <div class="bst">B2B 솔루션 납품</div>
-          <div class="bsd">오디오 질문-응답 파이프라인을 <b>차량·대중교통·매장 등에 솔루션으로 제공</b>. 청각 보조(공공·의료) 패키징도 가능.</div>
+          <div class="bsd">차량·매장 등 <b>솔루션 제공</b> · 청각 보조</div>
         </div>
       </div>
 
-      <div class="corebar" style="margin-top:16px">
-        <div class="ct"><b>수익화 원칙</b> — 들은 내용을 광고에 쓰는 인상은 신뢰를 깨므로, 제휴·데이터는 <b>동의 받은 경우에만 익명으로</b>. 주 수익은 기기 차별화·구독처럼 사용자에게도 이득인 방향에 둔다.</div>
+      <div class="corebar" style="margin-top:18px">
+        <div class="ct"><b>수익화 원칙</b> — 제휴·데이터는 동의·익명 전제 · 주 수익은 <b>기기 차별화·구독</b> 등 사용자 가치와 정렬</div>
         <div class="ctag" style="background:linear-gradient(135deg,var(--amber),var(--pink))">User-aligned</div>
       </div>
     </div>
